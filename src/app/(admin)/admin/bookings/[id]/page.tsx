@@ -3,12 +3,13 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
 import { format } from 'date-fns'
-import { stateToTimezone, formatTime, formatSessionFull } from '@/lib/timezone'
+import { stateToTimezone, formatTime, formatSessionFull, toZonedDatetimeInput } from '@/lib/timezone'
 import { stripe } from '@/lib/stripe'
 import SessionRow from './SessionRow'
 import BookingStatus from './BookingStatus'
 import EnrolmentActions from './EnrolmentActions'
 import CancelAllSessions from './CancelAllSessions'
+import RescheduleSessions from './RescheduleSessions'
 
 function scheduleLabel(booking: any) {
   const type = booking.schedule_type
@@ -69,6 +70,10 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
   const firstFutureTime = futureSessions.length > 0
     ? formatTime(futureSessions[0].scheduled_at, tutorTimezone).replace(/\s*(AM|PM)/i, m => m.toLowerCase())
     : null
+  const firstFutureTimeHHMM = futureSessions.length > 0
+    ? toZonedDatetimeInput(futureSessions[0].scheduled_at, tutorTimezone).slice(11, 16)
+    : ''
+  const firstFutureDuration = futureSessions.length > 0 ? (futureSessions[0].duration_minutes ?? 60) : 60
 
   return (
     <div className="max-w-3xl">
@@ -231,6 +236,14 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
             scheduledCount={(sessions ?? []).filter(s => s.status === 'scheduled').length}
           />
         </div>
+        {futureSessions.length > 0 && (
+          <RescheduleSessions
+            bookingId={id}
+            scheduledCount={futureSessions.length}
+            defaultTime={firstFutureTimeHHMM}
+            defaultDuration={firstFutureDuration}
+          />
+        )}
         {!sessions?.length ? (
           <div className="bg-white rounded-2xl shadow-card p-6 text-center text-sm text-muted-foreground">
             No sessions found.
