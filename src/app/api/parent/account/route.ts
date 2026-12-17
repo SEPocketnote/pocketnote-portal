@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { z } from 'zod'
 
 function isValidAuPhone(value: string): boolean {
@@ -37,7 +38,10 @@ export async function PATCH(request: Request) {
   updates.phone = parsed.data.phone || null
   updates.timezone = parsed.data.timezone || null
 
-  const { error } = await supabase
+  // Written with the service-role client: parents can't update their row directly (RLS).
+  // Only the validated fields above are written, scoped to this user's own row.
+  const admin = createAdminClient()
+  const { error } = await admin
     .from('parents')
     .update(updates)
     .eq('user_id', user.id)

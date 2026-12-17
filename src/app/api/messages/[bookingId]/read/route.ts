@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function PATCH(_req: Request, { params }: { params: Promise<{ bookingId: string }> }) {
   const { bookingId } = await params
@@ -10,9 +11,15 @@ export async function PATCH(_req: Request, { params }: { params: Promise<{ booki
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
   if (!profile || profile.role === 'admin') return NextResponse.json({ ok: true })
 
-  // Mark all messages from the OTHER role as read (RLS scopes to this user's bookings)
+  // Confirm the user belongs to this booking (bookings RLS only returns their own)
+  const { data: booking } = await supabase.from('bookings').select('id').eq('id', bookingId).maybeSingle()
+  if (!booking) return NextResponse.json({ ok: true })
+
+  // Mark all messages from the OTHER role as read. Written with the service-role
+  // client: users can't update messages directly (RLS).
   const otherRole = profile.role === 'parent' ? 'tutor' : 'parent'
-  await supabase
+  const admin = createAdminClient()
+  await admin
     .from('messages')
     .update({ read_at: new Date().toISOString() })
     .eq('booking_id', bookingId)

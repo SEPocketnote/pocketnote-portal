@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   // Record on parent + mark ToS accepted — both in parallel
   await Promise.all([
     admin.from('parents').update({ default_payment_method_id: paymentMethodId }).eq('id', parent.id),
-    supabase.from('profiles').update({ tos_accepted_at: new Date().toISOString() }).eq('id', user.id),
+    admin.from('profiles').update({ tos_accepted_at: new Date().toISOString() }).eq('id', user.id),
   ])
 
   return NextResponse.json({ ok: true })

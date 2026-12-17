@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function POST() {
   const supabase = await createClient()
@@ -51,10 +52,12 @@ export async function POST() {
   }
 
   const now = new Date().toISOString()
+  // Written with the service-role client: users can't update tutors/profiles directly (RLS)
+  const admin = createAdminClient()
 
   const [tutorResult, profileResult] = await Promise.all([
-    supabase.from('tutors').update({ onboarding_completed_at: now }).eq('id', tutor.id),
-    supabase.from('profiles').update({ tos_accepted_at: now }).eq('id', user.id),
+    admin.from('tutors').update({ onboarding_completed_at: now }).eq('id', tutor.id),
+    admin.from('profiles').update({ tos_accepted_at: now }).eq('id', user.id),
   ])
 
   if (tutorResult.error || profileResult.error) {
