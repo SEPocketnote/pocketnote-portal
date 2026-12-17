@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { z } from 'zod'
 
 const Schema = z.object({
@@ -49,7 +50,10 @@ export async function PATCH(request: Request) {
     if (key in updates && updates[key] === '') updates[key] = null
   }
 
-  const { error } = await supabase
+  // Written with the service-role client: tutors can't update their row directly (RLS).
+  // Only the fields allowed by Schema are written, scoped to this user's own row.
+  const admin = createAdminClient()
+  const { error } = await admin
     .from('tutors')
     .update(updates)
     .eq('user_id', user.id)
