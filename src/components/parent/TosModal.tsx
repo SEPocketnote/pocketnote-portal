@@ -39,7 +39,7 @@ export default function TosModal() {
           <p>
             By using Edge Tutors you agree to our{' '}
             <a
-              href="https://pocketnote.com.au/terms-service/"
+              href="https://edgetutors.com.au/terms-service/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"
@@ -48,7 +48,7 @@ export default function TosModal() {
             </a>{' '}
             and{' '}
             <a
-              href="https://pocketnote.com.au/privacy/"
+              href="https://edgetutors.com.au/privacy/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"

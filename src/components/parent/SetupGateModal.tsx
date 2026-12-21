@@ -26,11 +26,11 @@ function TosText({ showCardNote }: { showCardNote: boolean }) {
     <div className="bg-muted/40 rounded-xl p-4 mb-5 text-sm text-foreground/80 leading-relaxed space-y-2">
       <p>
         By continuing you agree to our{' '}
-        <a href="https://pocketnote.com.au/terms-service/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+        <a href="https://edgetutors.com.au/terms-service/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
           Terms of Service
         </a>{' '}
         and{' '}
-        <a href="https://pocketnote.com.au/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+        <a href="https://edgetutors.com.au/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
           Privacy Policy
         </a>
         .

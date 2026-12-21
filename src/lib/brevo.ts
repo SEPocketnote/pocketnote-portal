@@ -115,8 +115,8 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -183,8 +183,8 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -282,8 +282,8 @@ export async function sendParentWelcome({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -371,8 +371,8 @@ export async function sendMessageNotification({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -523,8 +523,8 @@ export async function sendSessionReminder({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -633,8 +633,8 @@ export async function sendCancellationNotification({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -701,8 +701,8 @@ export async function sendAdminInvite({ email, inviteUrl }: { email: string; inv
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -806,8 +806,8 @@ export async function sendInvoiceStatusEmail({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -891,8 +891,8 @@ export async function sendBookingConfirmation({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -980,8 +980,8 @@ export async function sendNoticeEmail({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
@@ -1451,8 +1451,8 @@ export async function sendTutorBookingNotification({
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
           <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>

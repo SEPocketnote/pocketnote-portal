@@ -1,10 +1,5 @@
 import { NextResponse } from 'next/server'
-
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': 'https://pocketnote.com.au',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
+import { corsHeaders } from '@/lib/cors'
 
 const STATE_MAP: Record<string, string> = {
   'New South Wales': 'NSW',
@@ -17,11 +12,13 @@ const STATE_MAP: Record<string, string> = {
   'Northern Territory': 'NT',
 }
 
-export async function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const CORS_HEADERS = corsHeaders(request, 'GET, OPTIONS')
   return new Response(null, { status: 204, headers: CORS_HEADERS })
 }
 
 export async function GET(request: Request) {
+  const CORS_HEADERS = corsHeaders(request, 'GET, OPTIONS')
   const { searchParams } = new URL(request.url)
   const q = searchParams.get('q')?.trim()
   if (!q || q.length < 2) return NextResponse.json([], { headers: CORS_HEADERS })
@@ -36,7 +33,7 @@ export async function GET(request: Request) {
 
   const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
     headers: {
-      'User-Agent': 'Edge Tutors Portal (pocketnote.com.au)',
+      'User-Agent': 'Edge Tutors Portal (edgetutors.com.au)',
       'Accept-Language': 'en',
     },
     next: { revalidate: 3600 },

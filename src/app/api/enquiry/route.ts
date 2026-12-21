@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server'
+import { corsHeaders } from '@/lib/cors'
 import { createClient } from '@/lib/supabase/server'
 import { createBrevoDeal, sendEnquiryNotification, upsertBrevoContact } from '@/lib/brevo'
 import { sendMetaLeadEvent } from '@/lib/meta-capi'
 import { z } from 'zod'
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': 'https://pocketnote.com.au',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
-
-export async function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const CORS_HEADERS = corsHeaders(request, 'POST, OPTIONS')
   return new Response(null, { status: 204, headers: CORS_HEADERS })
 }
 
@@ -31,6 +27,7 @@ const EnquirySchema = z.object({
 })
 
 export async function POST(request: Request) {
+  const CORS_HEADERS = corsHeaders(request, 'POST, OPTIONS')
   const body = await request.json()
   const parsed = EnquirySchema.safeParse(body)
 
