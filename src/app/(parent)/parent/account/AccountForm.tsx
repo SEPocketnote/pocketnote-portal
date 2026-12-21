@@ -68,7 +68,7 @@ export default function AccountForm({ name, email, phone, timezone }: {
       <div>
         <label className="block text-sm font-medium mb-1">Email</label>
         <p className="text-sm py-2 px-3 bg-muted/40 rounded-md text-foreground">{email}</p>
-        <p className="text-xs text-muted-foreground mt-1">To change your email, contact us at hello@pocketnote.com.au</p>
+        <p className="text-xs text-muted-foreground mt-1">To change your email, contact us at hello@edgetutors.com.au</p>
       </div>
       <div>
         <label className="block text-sm font-medium mb-1">Phone</label>

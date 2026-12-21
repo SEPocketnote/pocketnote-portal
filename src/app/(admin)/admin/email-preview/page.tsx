@@ -202,7 +202,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Onboarding',
     label: 'Admin invite',
     subject: "You've been invited to Edge Tutors admin",
-    recipient: 'tara@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au',
     html: std(`
       ${h1('Admin access to Edge Tutors')}
       ${para(`You've been granted admin access to the Edge Tutors portal. Click the button below to sign in — this link is valid for 24 hours.`)}
@@ -448,7 +448,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Admin alerts',
     label: 'Change request — reschedule (admin)',
     subject: `Reschedule request — ${S_NAME} (${SESSION_DT})`,
-    recipient: 'tara@pocketnote.com.au, tim@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au, tim@edgetutors.com.au',
     html: admin(`
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Reschedule request</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${P_NAME} has submitted a request that needs your action.</p>
@@ -470,7 +470,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Admin alerts',
     label: 'Change request — cancellation (admin)',
     subject: `Cancellation request — ${S_NAME} (${SESSION_DT})`,
-    recipient: 'tara@pocketnote.com.au, tim@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au, tim@edgetutors.com.au',
     html: admin(`
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Cancellation request</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${P_NAME} has submitted a request that needs your action.</p>
@@ -522,7 +522,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Admin alerts',
     label: 'Address change request (admin)',
     subject: `Address update request — ${P_NAME}`,
-    recipient: 'tara@pocketnote.com.au, tim@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au, tim@edgetutors.com.au',
     html: admin(`
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Address update request</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${P_NAME} has requested a session address update.</p>
@@ -588,7 +588,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Admin alerts',
     label: 'Availability conflict (admin)',
     subject: `Availability conflict — ${T_NAME} removed a slot with upcoming sessions`,
-    recipient: 'tara@pocketnote.com.au, tim@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au, tim@edgetutors.com.au',
     html: admin(`
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Availability conflict</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#6b7280;"><strong>${T_NAME}</strong> removed the availability slot <strong>Thursday 4:00 PM – 6:00 PM</strong>, which overlaps with the following upcoming sessions:</p>
@@ -634,7 +634,7 @@ const EMAILS: EmailPreview[] = [
     group: 'Enquiries',
     label: 'New enquiry (admin)',
     subject: `New enquiry — ${S_NAME} (Year 10)`,
-    recipient: 'tara@pocketnote.com.au, tim@pocketnote.com.au',
+    recipient: 'tara@edgetutors.com.au, tim@edgetutors.com.au',
     html: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>

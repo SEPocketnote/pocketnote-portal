@@ -4,7 +4,7 @@ import { stateToTimezone, formatSessionFull, formatDateOnly } from '@/lib/timezo
 const COMPANY = {
   name: 'Edge Tutors',
   abn: '91 693 195 836',
-  email: 'accounts@pocketnote.com.au',
+  email: 'accounts@edgetutors.com.au',
   phone: '0485 883 221',
 }
 

@@ -66,7 +66,7 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
     : 'You can sign in at any time using your email address — no password needed.'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
     subject: 'Welcome to Edge Tutors — your tutor portal is ready',
     htmlContent: `<!DOCTYPE html>
@@ -134,7 +134,7 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
   const loginUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/login`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
     subject: "You're approved — welcome to the Edge Tutors team!",
     htmlContent: `<!DOCTYPE html>
@@ -222,7 +222,7 @@ export async function sendParentWelcome({
     : 'You can sign in at any time using your email address — no password needed.'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
     subject,
     htmlContent: `<!DOCTYPE html>
@@ -314,7 +314,7 @@ export async function sendMessageNotification({
   const preview = messagePreview.length > 120 ? messagePreview.slice(0, 120) + '…' : messagePreview
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `New message from ${senderName}`,
     htmlContent: `<!DOCTYPE html>
@@ -451,7 +451,7 @@ export async function sendSessionReminder({
   const modeLabel = mode === 'online' ? 'Online' : location ?? 'In-person'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `Session reminder — ${studentName} tomorrow`,
     htmlContent: `<!DOCTYPE html>
@@ -561,7 +561,7 @@ export async function sendCancellationNotification({
   const modeLabel = mode === 'online' ? 'Online' : location ?? 'In-person'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `Session cancelled — ${studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -652,7 +652,7 @@ export async function sendAdminInvite({ email, inviteUrl }: { email: string; inv
   const ctaUrl = inviteUrl ?? loginUrl
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email }],
     subject: 'You\'ve been invited to Edge Tutors admin',
     htmlContent: `<!DOCTYPE html>
@@ -758,7 +758,7 @@ export async function sendInvoiceStatusEmail({
   }[status]
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: config.subject,
     htmlContent: `<!DOCTYPE html>
@@ -835,7 +835,7 @@ export async function sendBookingConfirmation({
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/parent`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
     subject: 'Your Edge Tutors sessions are confirmed',
     htmlContent: `<!DOCTYPE html>
@@ -931,7 +931,7 @@ export async function sendNoticeEmail({
   }
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: subjectMap[type],
     htmlContent: `<!DOCTYPE html>
@@ -1008,8 +1008,8 @@ export async function sendChangeRequestAdminAlert(data: {
   const typeLabel = data.requestType === 'reschedule' ? 'Reschedule request' : 'Cancellation request'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),
@@ -1076,7 +1076,7 @@ export async function sendChangeRequestResolution(data: {
     : `Unfortunately we weren't able to accommodate your request for ${data.studentName}'s session on ${data.sessionDate}. Please get in touch if you'd like to discuss alternatives.`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.parentEmail, name: data.parentName }],
     subject: heading,
     htmlContent: `<!DOCTYPE html>
@@ -1115,8 +1115,8 @@ export async function sendAddressChangeAdminAlert(data: {
 }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),
@@ -1164,7 +1164,7 @@ export async function sendAddressChangeTutorAlert(data: {
 }) {
   const firstName = data.tutorName.split(' ')[0]
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.tutorEmail, name: data.tutorName }],
     subject: `Session address updated — ${data.studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -1208,7 +1208,7 @@ export async function sendAddressChangeResolution(data: {
   const firstName = data.parentName.split(' ')[0]
   const heading = data.approved ? 'Your address has been updated' : 'Address update request — not actioned'
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.parentEmail, name: data.parentName }],
     subject: heading,
     htmlContent: `<!DOCTYPE html>
@@ -1253,8 +1253,8 @@ export async function sendAvailabilityConflictAdmin(data: {
   ).join('')
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',').map((e: string) => ({ email: e.trim() })).filter((e: { email: string }) => e.email),
     subject: `Availability conflict — ${data.tutorName} removed a slot with upcoming sessions`,
     htmlContent: `<!DOCTYPE html>
@@ -1305,7 +1305,7 @@ export async function sendAvailabilityConflictTutor(data: {
   ).join('')
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
     to: [{ email: data.tutorEmail }],
     subject: `Heads up — your availability change affects upcoming sessions`,
     htmlContent: `<!DOCTYPE html>
@@ -1359,8 +1359,8 @@ export async function sendEnquiryNotification(data: {
   howHeard?: string
 }) {
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map(e => ({ email: e.trim() }))
       .filter(e => e.email),
@@ -1410,7 +1410,7 @@ export async function sendTutorBookingNotification({
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/tutor/students`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors' },
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: tutorEmail, name: tutorName }],
     subject: `New student — ${studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -1478,8 +1478,8 @@ export async function sendAdminUnavailabilityNotification(data: {
   const timeInfo = data.isAllDay ? 'All day' : `${data.startTime ?? ''} – ${data.endTime ?? ''}`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Edge Tutors Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'updates@info.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),

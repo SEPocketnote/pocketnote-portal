@@ -133,7 +133,7 @@ export default function WeeklyPlanGuidePage() {
           <p className="text-xs text-muted-foreground mb-3">All scheduling changes need to come through us, not directly to your tutor.</p>
           <p className="text-sm text-foreground/80 leading-relaxed">
             Your tutor is focused on delivering great sessions. For anything else — rescheduling, cancellations, questions, or feedback — we&apos;re your point of contact. The easiest way to reach us is through the portal, via email at{' '}
-            <a href="mailto:support@pocketnote.com.au" className="text-primary hover:underline">support@pocketnote.com.au</a>
+            <a href="mailto:support@edgetutors.com.au" className="text-primary hover:underline">support@edgetutors.com.au</a>
             {' '}or text/call <a href="tel:0485883221" className="text-primary hover:underline">0485 883 221</a>.
           </p>
           <p className="text-sm text-foreground/80 leading-relaxed mt-3">We aim to get back to you within 1 business day.</p>
@@ -146,7 +146,7 @@ export default function WeeklyPlanGuidePage() {
           <dl className="space-y-2">
             <div className="flex items-center gap-3 text-sm">
               <dt className="text-muted-foreground w-40 shrink-0">General enquiries</dt>
-              <dd><a href="mailto:support@pocketnote.com.au" className="text-primary hover:underline">support@pocketnote.com.au</a></dd>
+              <dd><a href="mailto:support@edgetutors.com.au" className="text-primary hover:underline">support@edgetutors.com.au</a></dd>
             </div>
             <div className="flex items-center gap-3 text-sm">
               <dt className="text-muted-foreground w-40 shrink-0">Urgent same-day</dt>

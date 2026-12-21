@@ -17,7 +17,7 @@ const sections: Section[] = [
       },
       {
         q: 'What if I need to update my payment method or contact information?',
-        a: 'You can update these any time through your Parent Portal. If you need assistance, email us at support@pocketnote.com.au or call 0485 883 221 and we\'ll be happy to help.',
+        a: 'You can update these any time through your Parent Portal. If you need assistance, email us at support@edgetutors.com.au or call 0485 883 221 and we\'ll be happy to help.',
       },
       {
         q: 'How and when am I charged for sessions?',
@@ -85,7 +85,7 @@ const sections: Section[] = [
       },
       {
         q: 'What is a Makeup Session Credit and when does it expire?',
-        a: "It's a credit for a substitute session. You can hold up to two Makeup Session Credits at a time, and each credit must be used within 10 weeks of the original cancelled session. To schedule your makeup session, contact us at support@pocketnote.com.au or 0485 883 221.",
+        a: "It's a credit for a substitute session. You can hold up to two Makeup Session Credits at a time, and each credit must be used within 10 weeks of the original cancelled session. To schedule your makeup session, contact us at support@edgetutors.com.au or 0485 883 221.",
       },
     ],
   },
@@ -95,7 +95,7 @@ const sections: Section[] = [
     faqs: [
       {
         q: 'How do I cancel my weekly or fortnightly plan?',
-        a: 'Once you\'ve completed the 5-session minimum, email support@pocketnote.com.au with your cancellation request and end date, giving at least 14 days\' notice in line with our Terms of Service.',
+        a: 'Once you\'ve completed the 5-session minimum, email support@edgetutors.com.au with your cancellation request and end date, giving at least 14 days\' notice in line with our Terms of Service.',
       },
       {
         q: 'Will I still be charged during my notice period?',
@@ -147,7 +147,7 @@ const sections: Section[] = [
       },
       {
         q: "What if I have a concern about my child's safety or a tutor's conduct?",
-        a: "If there is immediate danger, call 000 first. For any other safety or wellbeing concern, contact us as soon as possible at support@pocketnote.com.au or 0485 883 221 so we can investigate promptly. You can view our Tutor Code of Conduct and Child Safety Policy at any time.",
+        a: "If there is immediate danger, call 000 first. For any other safety or wellbeing concern, contact us as soon as possible at support@edgetutors.com.au or 0485 883 221 so we can investigate promptly. You can view our Tutor Code of Conduct and Child Safety Policy at any time.",
       },
     ],
   },
@@ -212,7 +212,7 @@ export default function ParentFaqPage() {
 
       <p className="text-xs text-muted-foreground mt-6 text-center">
         Still have a question?{' '}
-        <a href="mailto:support@pocketnote.com.au" className="text-primary underline underline-offset-2">
+        <a href="mailto:support@edgetutors.com.au" className="text-primary underline underline-offset-2">
           Email us
         </a>{' '}
         or call{' '}

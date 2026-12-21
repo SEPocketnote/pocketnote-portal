@@ -62,8 +62,8 @@ export default function TosModal() {
           </p>
           <p>
             You can contact us at any time at{' '}
-            <a href="mailto:hello@pocketnote.com.au" className="text-primary underline">
-              hello@pocketnote.com.au
+            <a href="mailto:hello@edgetutors.com.au" className="text-primary underline">
+              hello@edgetutors.com.au
             </a>{' '}
             with questions about how we use your data.
           </p>
