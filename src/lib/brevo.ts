@@ -3,6 +3,9 @@ const BASE = 'https://api.brevo.com/v3'
 
 const LOGO_IMG = `<img src="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/brand/logo.png" alt="Edge Tutors" width="180" style="display:inline-block;border:0;height:auto;" />`
 
+// The sending subdomain doesn't receive mail, so replies go to the main mailbox.
+const REPLY_TO = { email: 'hello@edgetutors.com.au', name: 'Edge Tutors' }
+
 async function brevoRequest(path: string, body: unknown) {
   const res = await fetch(`${BASE}${path}`, {
     method: 'POST',
@@ -11,7 +14,7 @@ async function brevoRequest(path: string, body: unknown) {
       'content-type': 'application/json',
       accept: 'application/json',
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify(path === '/smtp/email' ? { replyTo: REPLY_TO, ...(body as object) } : body),
   })
   if (!res.ok) {
     const text = await res.text()
