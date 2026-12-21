@@ -14,7 +14,7 @@ export default async function TutorProfilePage() {
   if (!tutor) {
     return (
       <div className="text-center py-16">
-        <p className="text-muted-foreground text-sm">Profile not found. Contact Pocketnote for help.</p>
+        <p className="text-muted-foreground text-sm">Profile not found. Contact Edge Tutors for help.</p>
       </div>
     )
   }

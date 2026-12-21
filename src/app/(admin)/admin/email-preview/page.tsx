@@ -10,24 +10,24 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 const LINK = '#sample-magic-link'
 
 // ─── Shared fragments ───────────────────────────────────────────────────────
-const LOGO = `<tr><td align="center" style="padding-bottom:24px;"><span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span></td></tr>`
+const LOGO = `<tr><td align="center" style="padding-bottom:24px;"><img src="/brand/logo.png" alt="Edge Tutors" width="180" style="display:inline-block;border:0;height:auto;" /></td></tr>`
 
 const FOOTER = `<tr><td style="padding-top:28px;" align="center">
   <p style="margin:0 0 8px;font-size:12px;">
     <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
     <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
   </p>
-  <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+  <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
 </td></tr>`
 
-const FOOTER_SHORT = `<tr><td style="padding-top:28px;" align="center"><p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p></td></tr>`
+const FOOTER_SHORT = `<tr><td style="padding-top:28px;" align="center"><p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p></td></tr>`
 
 const DIVIDER = `<tr><td style="padding-bottom:24px;"><div style="height:1px;background-color:#f0eeeb;"></div></td></tr>`
 
 const HELP = `<tr><td style="text-align:center;"><p style="margin:0;font-size:13px;color:#9ca3af;line-height:1.6;">If you have any questions, reply to this email and we'll get back to you.</p></td></tr>`
 
 function btn(href: string, label: string) {
-  return `<tr><td align="center" style="padding-bottom:32px;"><a href="${href}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">${label}</a></td></tr>`
+  return `<tr><td align="center" style="padding-bottom:32px;"><a href="${href}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">${label}</a></td></tr>`
 }
 
 function h1(text: string) {
@@ -103,11 +103,11 @@ const EMAILS: EmailPreview[] = [
     id: 'tutor-invite-link',
     group: 'Onboarding',
     label: 'Tutor invite (magic link)',
-    subject: 'Welcome to Pocketnote — your tutor portal is ready',
+    subject: 'Welcome to Edge Tutors — your tutor portal is ready',
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`Welcome, ${T_FIRST}!`)}
-      ${para(`We've set up your Pocketnote tutor portal. Click the button below to accept your invitation and access your portal. This link is valid for 24 hours.`)}
+      ${para(`We've set up your Edge Tutors tutor portal. Click the button below to accept your invitation and access your portal. This link is valid for 24 hours.`)}
       ${btn(LINK, 'Accept invitation')}
       ${DIVIDER}
       ${HELP}
@@ -118,11 +118,11 @@ const EMAILS: EmailPreview[] = [
     id: 'tutor-invite-noop',
     group: 'Onboarding',
     label: 'Tutor invite (no link fallback)',
-    subject: 'Welcome to Pocketnote — your tutor portal is ready',
+    subject: 'Welcome to Edge Tutors — your tutor portal is ready',
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`Welcome, ${T_FIRST}!`)}
-      ${para(`We've set up your Pocketnote tutor portal. You can sign in at any time using your email address — no password needed.`)}
+      ${para(`We've set up your Edge Tutors tutor portal. You can sign in at any time using your email address — no password needed.`)}
       ${btn(`${SITE}/login`, 'Sign in to your portal')}
       ${DIVIDER}
       ${HELP}
@@ -133,11 +133,11 @@ const EMAILS: EmailPreview[] = [
     id: 'tutor-approved',
     group: 'Onboarding',
     label: 'Tutor approved',
-    subject: "You're approved — welcome to the Pocketnote team!",
+    subject: "You're approved — welcome to the Edge Tutors team!",
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`You're approved, ${T_FIRST}!`)}
-      ${para(`Your Pocketnote profile has been reviewed and approved. You're now part of the team — sign in to your portal to get started.`)}
+      ${para(`Your Edge Tutors profile has been reviewed and approved. You're now part of the team — sign in to your portal to get started.`)}
       ${btn(`${SITE}/login`, 'Go to my portal')}
       ${DIVIDER}
       ${HELP}
@@ -148,7 +148,7 @@ const EMAILS: EmailPreview[] = [
     id: 'parent-welcome-new-link',
     group: 'Onboarding',
     label: 'Parent welcome — new, with link',
-    subject: 'Your Pocketnote sessions are confirmed',
+    subject: 'Your Edge Tutors sessions are confirmed',
     recipient: `${P_NAME} <${P_EMAIL}>`,
     html: std(`
       ${h1(`Sessions confirmed, ${P_FIRST}!`)}
@@ -167,7 +167,7 @@ const EMAILS: EmailPreview[] = [
     id: 'parent-welcome-new-noop',
     group: 'Onboarding',
     label: 'Parent welcome — new, no link',
-    subject: 'Your Pocketnote sessions are confirmed',
+    subject: 'Your Edge Tutors sessions are confirmed',
     recipient: `${P_NAME} <${P_EMAIL}>`,
     html: std(`
       ${h1(`Sessions confirmed, ${P_FIRST}!`)}
@@ -186,7 +186,7 @@ const EMAILS: EmailPreview[] = [
     id: 'parent-portal-ready',
     group: 'Onboarding',
     label: 'Parent portal ready (no booking)',
-    subject: 'Your Pocketnote parent portal is ready',
+    subject: 'Your Edge Tutors parent portal is ready',
     recipient: `${P_NAME} <${P_EMAIL}>`,
     html: std(`
       ${h1(`Welcome, ${P_FIRST}!`)}
@@ -201,12 +201,12 @@ const EMAILS: EmailPreview[] = [
     id: 'admin-invite',
     group: 'Onboarding',
     label: 'Admin invite',
-    subject: "You've been invited to Pocketnote admin",
+    subject: "You've been invited to Edge Tutors admin",
     recipient: 'tara@pocketnote.com.au',
     html: std(`
-      ${h1('Admin access to Pocketnote')}
-      ${para(`You've been granted admin access to the Pocketnote portal. Click the button below to sign in — this link is valid for 24 hours.`)}
-      ${btn(LINK, 'Sign in to Pocketnote')}
+      ${h1('Admin access to Edge Tutors')}
+      ${para(`You've been granted admin access to the Edge Tutors portal. Click the button below to sign in — this link is valid for 24 hours.`)}
+      ${btn(LINK, 'Sign in to Edge Tutors')}
       ${DIVIDER}
       ${HELP}
     `),
@@ -217,7 +217,7 @@ const EMAILS: EmailPreview[] = [
     id: 'booking-confirm-existing',
     group: 'Sessions',
     label: 'Booking confirmation (existing parent)',
-    subject: 'Your Pocketnote sessions are confirmed',
+    subject: 'Your Edge Tutors sessions are confirmed',
     recipient: `${P_NAME} <${P_EMAIL}>`,
     html: std(`
       ${h1(`Sessions confirmed, ${P_FIRST}!`)}
@@ -313,7 +313,7 @@ const EMAILS: EmailPreview[] = [
         <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Invoice approved, ${T_FIRST}</h1>
       </td></tr>
       <tr><td style="padding:16px 0 28px;text-align:center;">
-        <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">Your invoice of <strong>$320.00</strong> has been approved by Pocketnote admin. Payment will be processed shortly.</p>
+        <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">Your invoice of <strong>$320.00</strong> has been approved by Edge Tutors admin. Payment will be processed shortly.</p>
       </td></tr>
       ${btn(`${SITE}/tutor/earnings`, 'View earnings')}
       ${DIVIDER}
@@ -366,13 +366,13 @@ const EMAILS: EmailPreview[] = [
     id: 'notice-info',
     group: 'Notices',
     label: 'Notice — info',
-    subject: 'A notice from Pocketnote',
+    subject: 'A notice from Edge Tutors',
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`Hi ${T_FIRST},`)}
       <tr><td style="padding-bottom:28px;">
         <div style="background-color:#f9f8f6;border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:16px 20px;">
-          <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">Just a reminder that Pocketnote will be holding a tutor professional development session on Saturday 23 August at 10am. Check your email for the Zoom link.</p>
+          <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">Just a reminder that Edge Tutors will be holding a tutor professional development session on Saturday 23 August at 10am. Check your email for the Zoom link.</p>
         </div>
       </td></tr>
       ${btn(`${SITE}/tutor`, 'View your portal')}
@@ -385,7 +385,7 @@ const EMAILS: EmailPreview[] = [
     id: 'notice-warning',
     group: 'Notices',
     label: 'Notice — warning',
-    subject: 'Important notice from Pocketnote',
+    subject: 'Important notice from Edge Tutors',
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`Hi ${T_FIRST},`)}
@@ -404,7 +404,7 @@ const EMAILS: EmailPreview[] = [
     id: 'notice-action',
     group: 'Notices',
     label: 'Notice — action required',
-    subject: 'Action required — Pocketnote',
+    subject: 'Action required — Edge Tutors',
     recipient: `${T_NAME} <${T_EMAIL}>`,
     html: std(`
       ${h1(`Hi ${T_FIRST},`)}
@@ -432,7 +432,7 @@ const EMAILS: EmailPreview[] = [
         <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">Hi ${P_FIRST}, you have a new message waiting for you.</p>
       </td></tr>
       <tr><td style="padding-bottom:28px;">
-        <div style="background-color:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;">
+        <div style="background-color:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;">
           <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;font-style:italic;">Hi Sarah, just a heads up that Emma did really well this week on her algebra work. I've set some practice problems for her to try before our next session on Thursday.</p>
         </div>
       </td></tr>
@@ -460,7 +460,7 @@ const EMAILS: EmailPreview[] = [
         <tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">Emma has a school event on Thursday — can we move to Friday instead?</td></tr>
       </table>
       <div style="margin-top:28px;text-align:center;">
-        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
+        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
       </div>
     `),
   },
@@ -481,7 +481,7 @@ const EMAILS: EmailPreview[] = [
         <tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">Emma is unwell this week — hope to resume next Thursday as normal.</td></tr>
       </table>
       <div style="margin-top:28px;text-align:center;">
-        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
+        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
       </div>
     `),
   },
@@ -496,10 +496,10 @@ const EMAILS: EmailPreview[] = [
       <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">Your reschedule request has been approved</h1>
       <p style="margin:0 0 16px;font-size:15px;color:#374151;line-height:1.6;">Hi ${P_FIRST},</p>
       <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Your session for ${S_NAME} has been rescheduled to <strong>Friday, 15 Aug 2026 at 5:00 PM</strong>.</p>
-      <div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
+      <div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
         <p style="margin:0;font-size:14px;color:#374151;font-style:italic;">The tutor has been notified of the new time.</p>
       </div>
-      <a href="${SITE}/parent" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
+      <a href="${SITE}/parent" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
     `),
   },
 
@@ -513,7 +513,7 @@ const EMAILS: EmailPreview[] = [
       <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">Your reschedule request could not be accommodated</h1>
       <p style="margin:0 0 16px;font-size:15px;color:#374151;line-height:1.6;">Hi ${P_FIRST},</p>
       <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Unfortunately we weren't able to accommodate your request for ${S_NAME}'s session on ${SESSION_DT}. Please get in touch if you'd like to discuss alternatives.</p>
-      <a href="${SITE}/parent" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
+      <a href="${SITE}/parent" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
     `),
   },
 
@@ -532,7 +532,7 @@ const EMAILS: EmailPreview[] = [
         <tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">We've moved — new address from next week.</td></tr>
       </table>
       <div style="margin-top:28px;text-align:center;">
-        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
+        <a href="${SITE}/admin/requests" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
       </div>
     `),
   },
@@ -546,7 +546,7 @@ const EMAILS: EmailPreview[] = [
     html: admin(`
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Session address updated</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${T_FIRST}, the in-person session address for <strong>${S_NAME}</strong> (${P_NAME}) has been updated.</p>
-      <div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
+      <div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
         <p style="margin:0 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">New address</p>
         <p style="margin:0;font-size:15px;color:#111827;font-weight:500;">${LOCATION}</p>
       </div>
@@ -563,10 +563,10 @@ const EMAILS: EmailPreview[] = [
     html: admin(`
       <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">Your address has been updated</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${P_FIRST}, your session address has been updated to <strong>${LOCATION}</strong>. Your tutor has been notified.</p>
-      <div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
+      <div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
         <p style="margin:0;font-size:14px;color:#374151;font-style:italic;">This applies to all upcoming in-person sessions.</p>
       </div>
-      <a href="${SITE}/parent/account" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
+      <a href="${SITE}/parent/account" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
     `),
   },
 
@@ -579,7 +579,7 @@ const EMAILS: EmailPreview[] = [
     html: admin(`
       <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">Address update request — not actioned</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${P_FIRST}, we weren't able to update your session address at this time. Please get in touch if you'd like to discuss further.</p>
-      <a href="${SITE}/parent/account" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
+      <a href="${SITE}/parent/account" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
     `),
   },
 
@@ -602,7 +602,7 @@ const EMAILS: EmailPreview[] = [
       </table>
       <p style="margin:24px 0 0;font-size:13px;color:#6b7280;">Please follow up with ${T_NAME} (${T_EMAIL}) to confirm these sessions are still going ahead.</p>
       <div style="margin-top:24px;text-align:center;">
-        <a href="${SITE}/admin/tutors" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutor</a>
+        <a href="${SITE}/admin/tutors" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutor</a>
       </div>
     `),
   },
@@ -624,7 +624,7 @@ const EMAILS: EmailPreview[] = [
         <tr><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${S_NAME}</td><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${SESSION_DT}</td></tr>
         <tr><td style="padding:8px 16px;font-size:13px;color:#374151;">Liam Nguyen</td><td style="padding:8px 16px;font-size:13px;color:#374151;">Thursday, 21 Aug 2026 at 4:00 PM</td></tr>
       </table>
-      <p style="margin:24px 0 0;font-size:14px;color:#6b7280;">These sessions are still scheduled. Please contact Pocketnote if you have any concerns about your upcoming commitments.</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#6b7280;">These sessions are still scheduled. Please contact Edge Tutors if you have any concerns about your upcoming commitments.</p>
     `),
   },
 

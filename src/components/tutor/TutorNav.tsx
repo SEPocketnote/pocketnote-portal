@@ -126,7 +126,7 @@ export default function TutorNav({ name, photoUrl, unreadMessages = 0 }: { name:
     <div className="flex flex-col h-full min-h-0">
       {/* Logo */}
       <div className="mb-6 px-1">
-        <span className="text-white font-bold text-xl tracking-tight">Pocketnote</span>
+        <img src="/brand/logo-on-orange.png" alt="Edge Tutors" className="h-7 w-auto" />
       </div>
 
       {/* User identity */}
@@ -201,7 +201,7 @@ export default function TutorNav({ name, photoUrl, unreadMessages = 0 }: { name:
 
       {/* Mobile top bar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-30 bg-primary h-14 px-4 flex items-center justify-between">
-        <span className="text-white font-bold text-base tracking-tight">Pocketnote</span>
+        <img src="/brand/logo-on-orange.png" alt="Edge Tutors" className="h-6 w-auto" />
         <button onClick={() => setMobileOpen(true)} className="p-2 rounded-lg hover:bg-white/20 transition-colors text-white" aria-label="Open navigation">
           <BurgerIcon />
         </button>

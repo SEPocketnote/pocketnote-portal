@@ -31,8 +31,7 @@ function LoginForm() {
 
           {/* Mobile logo */}
           <div className="lg:hidden mb-8 flex items-center gap-2">
-            <PocketnoteMark size={32} />
-            <span className="text-xl font-bold text-foreground tracking-tight">Pocketnote</span>
+            <img src="/brand/logo.png" alt="Edge Tutors" className="h-8 w-auto" />
           </div>
 
           <h1 className="text-2xl font-bold text-foreground mb-1">Sign in</h1>
@@ -42,7 +41,7 @@ function LoginForm() {
 
           {reason === 'tos' && (
             <div className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-6">
-              You must accept our Terms of Service to use Pocketnote. Sign in again to continue.
+              You must accept our Terms of Service to use Edge Tutors. Sign in again to continue.
             </div>
           )}
 
@@ -96,14 +95,14 @@ function LoginForm() {
           )}
 
           <p className="mt-10 text-xs text-muted-foreground text-center">
-            © {new Date().getFullYear()} Pocketnote. All rights reserved.
+            © {new Date().getFullYear()} Edge Tutors. All rights reserved.
           </p>
         </div>
       </div>
 
       {/* ── Right: brand panel ─────────────────────────────── */}
       <div className="hidden lg:flex w-[46%] shrink-0 flex-col items-center justify-center relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #E26F6F 0%, #d45f5f 40%, #c04a7a 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #FF9146 0%, #FF7518 45%, #D25500 100%)' }}
       >
         {/* Decorative blobs */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-20"
@@ -115,24 +114,11 @@ function LoginForm() {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center text-center px-12">
-          <div className="w-24 h-24 rounded-3xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-8 shadow-lg">
-            <PocketnoteMark size={52} color="white" />
-          </div>
-
-          <h2 className="text-4xl font-bold text-white tracking-tight">Pocketnote</h2>
+          <img src="/brand/logo-stacked-on-orange.png" alt="Edge Tutors" className="w-72 h-auto" />
         </div>
       </div>
 
     </div>
-  )
-}
-
-function PocketnoteMark({ size = 40, color = '#E26F6F' }: { size?: number; color?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="40" height="40" rx="10" fill={color === 'white' ? 'rgba(255,255,255,0.15)' : color + '18'} />
-      <text x="20" y="27" textAnchor="middle" fontSize="20" fontWeight="700" fontFamily="system-ui, sans-serif" fill={color}>P</text>
-    </svg>
   )
 }
 

@@ -19,7 +19,7 @@ const resources = [
   {
     icon: FileText,
     title: 'Tutor Agreement',
-    description: 'Your agreement with Pocketnote covering rates, scheduling, and responsibilities.',
+    description: 'Your agreement with Edge Tutors covering rates, scheduling, and responsibilities.',
     href: null,
     internal: false,
   },
@@ -44,7 +44,7 @@ export default function ResourcesPage() {
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold mb-1">Resources</h1>
       <p className="text-muted-foreground text-sm mb-8">
-        Documents and guides to help you do your best work as a Pocketnote tutor.
+        Documents and guides to help you do your best work as an Edge Tutors tutor.
       </p>
 
       <div className="space-y-3">

@@ -9,7 +9,7 @@ export default function WeeklyPlanGuidePage() {
       </div>
 
       <h1 className="text-2xl font-semibold mb-1">Quick Start Guide: Weekly Plans</h1>
-      <p className="text-sm text-muted-foreground mb-2">Welcome to Pocketnote! Here&apos;s everything you need to know.</p>
+      <p className="text-sm text-muted-foreground mb-2">Welcome to Edge Tutors! Here&apos;s everything you need to know.</p>
       <p className="text-sm text-foreground/80 mb-8">Your Weekly Plan is all set up. Here&apos;s how to get the most out of it from day one.</p>
 
       <div className="space-y-6">

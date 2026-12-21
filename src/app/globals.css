@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    /* Pocketnote brand — coral primary #E26F6F, charcoal heading #263238 */
+    /* Edge Tutors brand — orange primary #FF7518, charcoal text #323232 */
     --background: 0 0% 100%;
-    --foreground: 199 19% 18%;       /* #263238 charcoal */
+    --foreground: 0 0% 20%;          /* #323232 charcoal */
     --card: 0 0% 100%;
-    --card-foreground: 199 19% 18%;
+    --card-foreground: 0 0% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 199 19% 18%;
-    --primary: 0 66% 66%;            /* #E26F6F coral */
+    --popover-foreground: 0 0% 20%;
+    --primary: 24 100% 55%;         /* #FF7518 orange */
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 100% 97%;         /* #fff5f5 blush tint */
-    --secondary-foreground: 199 19% 18%;
+    --secondary: 25 100% 96%;        /* #FFF3EB orange tint */
+    --secondary-foreground: 0 0% 20%;
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 53%;    /* #888 */
-    --accent: 0 100% 97%;
-    --accent-foreground: 199 19% 18%;
+    --accent: 25 100% 96%;
+    --accent-foreground: 0 0% 20%;
     --destructive: 0 72% 61%;        /* #FF3C3C */
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 88%;              /* #e0e0e0 */
     --input: 0 0% 88%;
-    --ring: 0 66% 66%;
+    --ring: 24 100% 55%;
     --radius: 0.5rem;
   }
 }
@@ -62,7 +62,7 @@
   border-radius: 14px;
   padding: 22px 24px 20px;
   max-width: 300px;
-  border: 1px solid #f0e8e8;
+  border: 1px solid #f0ebe8;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 12px 32px -4px rgba(0,0,0,0.12);
 }
 
@@ -71,7 +71,7 @@
   content: '';
   display: block;
   height: 3px;
-  background: linear-gradient(90deg, #E26F6F, #e8908f);
+  background: linear-gradient(90deg, #FF7518, #FF9146);
   border-radius: 3px 3px 0 0;
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -80,7 +80,7 @@
 .driver-popover-title {
   font-size: 14px;
   font-weight: 700;
-  color: #263238;
+  color: #323232;
   letter-spacing: -0.01em;
   margin-top: 4px;
 }
@@ -110,15 +110,15 @@
 
 #driver-popover-next-btn,
 #driver-popover-done-btn {
-  background-color: #E26F6F;
-  border-color: #E26F6F;
+  background-color: #FF7518;
+  border-color: #FF7518;
   color: #fff;
 }
 
 #driver-popover-next-btn:hover,
 #driver-popover-done-btn:hover {
-  background-color: #d45f5f;
-  border-color: #d45f5f;
+  background-color: #D25500;
+  border-color: #D25500;
 }
 
 #driver-popover-prev-btn {

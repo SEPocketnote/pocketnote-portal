@@ -26,7 +26,7 @@ export default async function TutorDashboard() {
   if (!tutor) {
     return (
       <div className="text-center py-16">
-        <h1 className="text-xl font-semibold mb-2">Welcome to Pocketnote</h1>
+        <h1 className="text-xl font-semibold mb-2">Welcome to Edge Tutors</h1>
         <p className="text-muted-foreground text-sm">
           Your tutor profile is being set up. You&apos;ll hear from us shortly.
         </p>
