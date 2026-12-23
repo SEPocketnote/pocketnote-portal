@@ -11,7 +11,7 @@ export async function sendMetaLeadEvent({
   eventId,
   clientIp,
   userAgent,
-  sourceUrl = 'https://pocketnote.com.au/book-now/',
+  sourceUrl = 'https://edgetutors.com.au/book-now/',
 }: {
   email: string
   phone?: string

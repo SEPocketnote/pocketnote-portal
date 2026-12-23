@@ -1,6 +1,11 @@
 const BREVO_API_KEY = process.env.BREVO_API_KEY!
 const BASE = 'https://api.brevo.com/v3'
 
+const LOGO_IMG = `<img src="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/brand/logo.png" alt="Edge Tutors" width="180" style="display:inline-block;border:0;height:auto;" />`
+
+// The sending subdomain doesn't receive mail, so replies go to the main mailbox.
+const REPLY_TO = { email: 'hello@edgetutors.com.au', name: 'Edge Tutors' }
+
 async function brevoRequest(path: string, body: unknown) {
   const res = await fetch(`${BASE}${path}`, {
     method: 'POST',
@@ -9,7 +14,7 @@ async function brevoRequest(path: string, body: unknown) {
       'content-type': 'application/json',
       accept: 'application/json',
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify(path === '/smtp/email' ? { replyTo: REPLY_TO, ...(body as object) } : body),
   })
   if (!res.ok) {
     const text = await res.text()
@@ -64,9 +69,9 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
     : 'You can sign in at any time using your email address — no password needed.'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
-    subject: 'Welcome to Pocketnote — your tutor portal is ready',
+    subject: 'Welcome to Edge Tutors — your tutor portal is ready',
     htmlContent: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
@@ -76,7 +81,7 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -88,12 +93,12 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
 
             <tr><td style="padding-bottom:32px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">
-                We've set up your Pocketnote tutor portal. ${bodyNote}
+                We've set up your Edge Tutors tutor portal. ${bodyNote}
               </p>
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${ctaUrl}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${ctaUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 ${ctaLabel}
               </a>
             </td></tr>
@@ -113,10 +118,10 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -132,9 +137,9 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
   const loginUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/login`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
-    subject: "You're approved — welcome to the Pocketnote team!",
+    subject: "You're approved — welcome to the Edge Tutors team!",
     htmlContent: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
@@ -144,7 +149,7 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -156,12 +161,12 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
 
             <tr><td style="padding-bottom:32px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">
-                Your Pocketnote profile has been reviewed and approved. You&apos;re now part of the team — sign in to your portal to get started.
+                Your Edge Tutors profile has been reviewed and approved. You&apos;re now part of the team — sign in to your portal to get started.
               </p>
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${loginUrl}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${loginUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 Go to my portal
               </a>
             </td></tr>
@@ -181,10 +186,10 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -213,14 +218,14 @@ export async function sendParentWelcome({
   const ctaUrl = inviteUrl ?? loginUrl
   const isBookingConfirm = !!tutorName
   const subject = isBookingConfirm
-    ? 'Your Pocketnote sessions are confirmed'
-    : 'Your Pocketnote parent portal is ready'
+    ? 'Your Edge Tutors sessions are confirmed'
+    : 'Your Edge Tutors parent portal is ready'
   const bodyNote = inviteUrl
     ? 'Click the button below to access your parent portal. This link is valid for 24 hours.'
     : 'You can sign in at any time using your email address — no password needed.'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
     subject,
     htmlContent: `<!DOCTYPE html>
@@ -232,7 +237,7 @@ export async function sendParentWelcome({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -260,7 +265,7 @@ export async function sendParentWelcome({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${ctaUrl}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${ctaUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 Access your parent portal
               </a>
             </td></tr>
@@ -280,10 +285,10 @@ export async function sendParentWelcome({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -312,7 +317,7 @@ export async function sendMessageNotification({
   const preview = messagePreview.length > 120 ? messagePreview.slice(0, 120) + '…' : messagePreview
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `New message from ${senderName}`,
     htmlContent: `<!DOCTYPE html>
@@ -324,7 +329,7 @@ export async function sendMessageNotification({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -343,13 +348,13 @@ export async function sendMessageNotification({
             </td></tr>
 
             <tr><td style="padding-bottom:28px;">
-              <div style="background-color:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;">
+              <div style="background-color:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;">
                 <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;font-style:italic;">${preview}</p>
               </div>
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View message
               </a>
             </td></tr>
@@ -369,10 +374,10 @@ export async function sendMessageNotification({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -449,7 +454,7 @@ export async function sendSessionReminder({
   const modeLabel = mode === 'online' ? 'Online' : location ?? 'In-person'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `Session reminder — ${studentName} tomorrow`,
     htmlContent: `<!DOCTYPE html>
@@ -461,7 +466,7 @@ export async function sendSessionReminder({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -501,7 +506,7 @@ export async function sendSessionReminder({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View in portal
               </a>
             </td></tr>
@@ -521,10 +526,10 @@ export async function sendSessionReminder({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -559,7 +564,7 @@ export async function sendCancellationNotification({
   const modeLabel = mode === 'online' ? 'Online' : location ?? 'In-person'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: `Session cancelled — ${studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -571,7 +576,7 @@ export async function sendCancellationNotification({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -611,7 +616,7 @@ export async function sendCancellationNotification({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View in portal
               </a>
             </td></tr>
@@ -631,10 +636,10 @@ export async function sendCancellationNotification({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -650,9 +655,9 @@ export async function sendAdminInvite({ email, inviteUrl }: { email: string; inv
   const ctaUrl = inviteUrl ?? loginUrl
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email }],
-    subject: 'You\'ve been invited to Pocketnote admin',
+    subject: 'You\'ve been invited to Edge Tutors admin',
     htmlContent: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
@@ -662,25 +667,25 @@ export async function sendAdminInvite({ email, inviteUrl }: { email: string; inv
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Admin access to Pocketnote</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Admin access to Edge Tutors</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:32px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">
-                You've been granted admin access to the Pocketnote portal. Click the button below to sign in — this link is valid for 24 hours.
+                You've been granted admin access to the Edge Tutors portal. Click the button below to sign in — this link is valid for 24 hours.
               </p>
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${ctaUrl}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
-                Sign in to Pocketnote
+              <a href="${ctaUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+                Sign in to Edge Tutors
               </a>
             </td></tr>
 
@@ -699,10 +704,10 @@ export async function sendAdminInvite({ email, inviteUrl }: { email: string; inv
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -736,7 +741,7 @@ export async function sendInvoiceStatusEmail({
     approved: {
       subject: `Invoice #${invoiceRef} approved`,
       heading: `Invoice approved, ${firstName}`,
-      body: `Your invoice of <strong>${totalDisplay}</strong> has been approved by Pocketnote admin. Payment will be processed in the next payment cycle.`,
+      body: `Your invoice of <strong>${totalDisplay}</strong> has been approved by Edge Tutors admin. Payment will be processed in the next payment cycle.`,
       accent: '#3b82f6',
     },
     paid: {
@@ -756,7 +761,7 @@ export async function sendInvoiceStatusEmail({
   }[status]
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: config.subject,
     htmlContent: `<!DOCTYPE html>
@@ -768,7 +773,7 @@ export async function sendInvoiceStatusEmail({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -784,7 +789,7 @@ export async function sendInvoiceStatusEmail({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View earnings
               </a>
             </td></tr>
@@ -804,10 +809,10 @@ export async function sendInvoiceStatusEmail({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -833,9 +838,9 @@ export async function sendBookingConfirmation({
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/parent`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email, name }],
-    subject: 'Your Pocketnote sessions are confirmed',
+    subject: 'Your Edge Tutors sessions are confirmed',
     htmlContent: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
@@ -845,7 +850,7 @@ export async function sendBookingConfirmation({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -869,7 +874,7 @@ export async function sendBookingConfirmation({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View your portal
               </a>
             </td></tr>
@@ -889,10 +894,10 @@ export async function sendBookingConfirmation({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -918,9 +923,9 @@ export async function sendNoticeEmail({
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/tutor`
 
   const subjectMap = {
-    info: 'A notice from Pocketnote',
-    warning: 'Important notice from Pocketnote',
-    action: 'Action required — Pocketnote',
+    info: 'A notice from Edge Tutors',
+    warning: 'Important notice from Edge Tutors',
+    action: 'Action required — Edge Tutors',
   }
   const accentMap = {
     info: '#3b82f6',
@@ -929,7 +934,7 @@ export async function sendNoticeEmail({
   }
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: recipientEmail, name: recipientName }],
     subject: subjectMap[type],
     htmlContent: `<!DOCTYPE html>
@@ -941,7 +946,7 @@ export async function sendNoticeEmail({
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
 
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
@@ -958,7 +963,7 @@ export async function sendNoticeEmail({
             </td></tr>
 
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">
                 View your portal
               </a>
             </td></tr>
@@ -978,10 +983,10 @@ export async function sendNoticeEmail({
 
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
 
       </table>
@@ -1006,8 +1011,8 @@ export async function sendChangeRequestAdminAlert(data: {
   const typeLabel = data.requestType === 'reschedule' ? 'Reschedule request' : 'Cancellation request'
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),
@@ -1020,7 +1025,7 @@ export async function sendChangeRequestAdminAlert(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">${typeLabel}</h1>
@@ -1033,11 +1038,11 @@ export async function sendChangeRequestAdminAlert(data: {
             ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.parentNote}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
-            <a href="${requestUrl}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
+            <a href="${requestUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
           </div>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1074,7 +1079,7 @@ export async function sendChangeRequestResolution(data: {
     : `Unfortunately we weren't able to accommodate your request for ${data.studentName}'s session on ${data.sessionDate}. Please get in touch if you'd like to discuss alternatives.`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.parentEmail, name: data.parentName }],
     subject: heading,
     htmlContent: `<!DOCTYPE html>
@@ -1085,17 +1090,17 @@ export async function sendChangeRequestResolution(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">${heading}</h1>
           <p style="margin:0 0 16px;font-size:15px;color:#374151;line-height:1.6;">Hi ${firstName},</p>
           <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">${bodyText}</p>
-          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
-          <a href="${siteUrl}/parent" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
+          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
+          <a href="${siteUrl}/parent" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1113,8 +1118,8 @@ export async function sendAddressChangeAdminAlert(data: {
 }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),
@@ -1127,7 +1132,7 @@ export async function sendAddressChangeAdminAlert(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Address update request</h1>
@@ -1138,11 +1143,11 @@ export async function sendAddressChangeAdminAlert(data: {
             ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.parentNote}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
-            <a href="${siteUrl}/admin/requests" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
+            <a href="${siteUrl}/admin/requests" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
           </div>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1162,7 +1167,7 @@ export async function sendAddressChangeTutorAlert(data: {
 }) {
   const firstName = data.tutorName.split(' ')[0]
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.tutorEmail, name: data.tutorName }],
     subject: `Session address updated — ${data.studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -1173,12 +1178,12 @@ export async function sendAddressChangeTutorAlert(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Session address updated</h1>
           <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${firstName}, the in-person session address for <strong>${data.studentName}</strong> (${data.parentName}) has been updated.</p>
-          <div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
+          <div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
             <p style="margin:0 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">New address</p>
             <p style="margin:0;font-size:15px;color:#111827;font-weight:500;">${data.newAddress}</p>
           </div>
@@ -1186,7 +1191,7 @@ export async function sendAddressChangeTutorAlert(data: {
           <p style="margin:0;font-size:14px;color:#6b7280;">Please make note of this updated address for your upcoming sessions. If you have any questions, reply to this email.</p>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1206,7 +1211,7 @@ export async function sendAddressChangeResolution(data: {
   const firstName = data.parentName.split(' ')[0]
   const heading = data.approved ? 'Your address has been updated' : 'Address update request — not actioned'
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: data.parentEmail, name: data.parentName }],
     subject: heading,
     htmlContent: `<!DOCTYPE html>
@@ -1217,7 +1222,7 @@ export async function sendAddressChangeResolution(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">${heading}</h1>
@@ -1225,11 +1230,11 @@ export async function sendAddressChangeResolution(data: {
             ? ` your session address has been updated to <strong>${data.proposedAddress}</strong>. Your tutor has been notified.`
             : " we weren't able to update your session address at this time. Please get in touch if you'd like to discuss further."
           }</p>
-          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #E26F6F;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
-          <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/parent/account" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
+          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
+          <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/parent/account" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1251,8 +1256,8 @@ export async function sendAvailabilityConflictAdmin(data: {
   ).join('')
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',').map((e: string) => ({ email: e.trim() })).filter((e: { email: string }) => e.email),
     subject: `Availability conflict — ${data.tutorName} removed a slot with upcoming sessions`,
     htmlContent: `<!DOCTYPE html>
@@ -1262,7 +1267,7 @@ export async function sendAvailabilityConflictAdmin(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Availability conflict</h1>
@@ -1279,11 +1284,11 @@ export async function sendAvailabilityConflictAdmin(data: {
           </table>
           <p style="margin:24px 0 0;font-size:13px;color:#6b7280;">Please follow up with ${data.tutorName} (${data.tutorEmail}) to confirm these sessions are still going ahead.</p>
           <div style="margin-top:24px;text-align:center;">
-            <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutor</a>
+            <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutor</a>
           </div>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1303,7 +1308,7 @@ export async function sendAvailabilityConflictTutor(data: {
   ).join('')
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
     to: [{ email: data.tutorEmail }],
     subject: `Heads up — your availability change affects upcoming sessions`,
     htmlContent: `<!DOCTYPE html>
@@ -1313,7 +1318,7 @@ export async function sendAvailabilityConflictTutor(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Availability change notice</h1>
@@ -1329,11 +1334,11 @@ export async function sendAvailabilityConflictTutor(data: {
             ${rows}
           </table>
           <p style="margin:24px 0 0;font-size:14px;color:#6b7280;">
-            These sessions are still scheduled. Please contact Pocketnote if you have any concerns about your upcoming commitments.
+            These sessions are still scheduled. Please contact Edge Tutors if you have any concerns about your upcoming commitments.
           </p>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1357,8 +1362,8 @@ export async function sendEnquiryNotification(data: {
   howHeard?: string
 }) {
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map(e => ({ email: e.trim() }))
       .filter(e => e.email),
@@ -1408,7 +1413,7 @@ export async function sendTutorBookingNotification({
   const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/tutor/students`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote' },
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
     to: [{ email: tutorEmail, name: tutorName }],
     subject: `New student — ${studentName}`,
     htmlContent: `<!DOCTYPE html>
@@ -1419,7 +1424,7 @@ export async function sendTutorBookingNotification({
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -1439,7 +1444,7 @@ export async function sendTutorBookingNotification({
               </table>
             </td></tr>
             <tr><td align="center" style="padding-bottom:32px;">
-              <a href="${url}" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View your students</a>
+              <a href="${url}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View your students</a>
             </td></tr>
             <tr><td style="padding-bottom:24px;"><div style="height:1px;background-color:#f0eeeb;"></div></td></tr>
             <tr><td style="text-align:center;">
@@ -1449,10 +1454,10 @@ export async function sendTutorBookingNotification({
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
           <p style="margin:0 0 8px;font-size:12px;">
-            <a href="https://pocketnote.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
-            <a href="https://pocketnote.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
+            <a href="https://edgetutors.com.au/privacy/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Privacy Policy</a>
+            <a href="https://edgetutors.com.au/terms-service/" style="color:#9ca3af;text-decoration:underline;margin:0 12px;">Terms of Service</a>
           </p>
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.<br />Sydney, NSW, Australia</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.<br />Sydney, NSW, Australia</p>
         </td></tr>
       </table>
     </td></tr>
@@ -1476,8 +1481,8 @@ export async function sendAdminUnavailabilityNotification(data: {
   const timeInfo = data.isAllDay ? 'All day' : `${data.startTime ?? ''} – ${data.endTime ?? ''}`
 
   await brevoRequest('/smtp/email', {
-    sender: { email: 'updates@info.pocketnotetutors.com.au', name: 'Pocketnote Portal' },
-    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@pocketnote.com.au')
+    sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors Portal' },
+    to: (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'tara@edgetutors.com.au')
       .split(',')
       .map((e: string) => ({ email: e.trim() }))
       .filter((e: { email: string }) => e.email),
@@ -1490,7 +1495,7 @@ export async function sendAdminUnavailabilityNotification(data: {
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
         <tr><td align="center" style="padding-bottom:24px;">
-          <span style="font-size:22px;font-weight:700;color:#E26F6F;letter-spacing:-0.5px;">Pocketnote</span>
+          ${LOGO_IMG}
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Tutor unavailability submitted</h1>
@@ -1502,11 +1507,11 @@ export async function sendAdminUnavailabilityNotification(data: {
             ${data.notes ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Notes</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.notes}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
-            <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#E26F6F;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutors</a>
+            <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutors</a>
           </div>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
-          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Pocketnote. All rights reserved.</p>
+          <p style="margin:0;font-size:12px;color:#b0b7c3;">&copy; 2026 Edge Tutors. All rights reserved.</p>
         </td></tr>
       </table>
     </td></tr>

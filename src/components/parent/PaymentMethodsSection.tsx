@@ -136,7 +136,7 @@ function AddCardSection({ onAdded }: { onAdded: () => void }) {
       stripe={stripePromise}
       options={{
         clientSecret,
-        appearance: { theme: 'stripe', variables: { colorPrimary: '#E05A4B' } },
+        appearance: { theme: 'stripe', variables: { colorPrimary: '#FF7518' } },
       }}
     >
       <AddCardForm onSuccess={handleSuccess} onCancel={() => { setOpen(false); setClientSecret(null) }} />

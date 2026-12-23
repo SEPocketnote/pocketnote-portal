@@ -37,7 +37,7 @@ export default function ParentResourcesPage() {
     <div className="max-w-2xl">
       <h1 className="text-2xl font-semibold mb-1">Resources</h1>
       <p className="text-muted-foreground text-sm mb-8">
-        Guides and information to help you and your family get the most out of Pocketnote.
+        Guides and information to help you and your family get the most out of Edge Tutors.
       </p>
 
       <div className="space-y-3">
