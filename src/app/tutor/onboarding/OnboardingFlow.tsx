@@ -267,7 +267,7 @@ export default function OnboardingFlow({
     <div className="max-w-2xl mx-auto px-4 py-10">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold">Welcome to Pocketnote</h1>
+        <h1 className="text-2xl font-semibold">Welcome to Edge Tutors</h1>
         <p className="text-muted-foreground mt-1 text-sm">
           Let&apos;s get your profile set up before you start tutoring.
         </p>
@@ -527,7 +527,7 @@ export default function OnboardingFlow({
           <section className="bg-white rounded-2xl shadow-md p-6 space-y-6">
             <div>
               <h2 className="text-sm font-semibold mb-1">Upload your compliance documents</h2>
-              <p className="text-xs text-muted-foreground">These are kept securely and are only visible to Pocketnote staff. JPG, PNG, or PDF · max 10MB each.</p>
+              <p className="text-xs text-muted-foreground">These are kept securely and are only visible to Edge Tutors staff. JPG, PNG, or PDF · max 10MB each.</p>
             </div>
 
             {/* Government-issued ID */}
@@ -601,7 +601,7 @@ export default function OnboardingFlow({
           <section className="bg-white rounded-2xl shadow-md p-6 space-y-5">
             <h2 className="text-sm font-semibold">Almost done — please read and accept our policies</h2>
             <p className="text-sm text-muted-foreground">
-              By joining Pocketnote you agree to be bound by all four policies below.
+              By joining Edge Tutors you agree to be bound by all four policies below.
               Please read each one before ticking the boxes.
             </p>
 
@@ -611,7 +611,7 @@ export default function OnboardingFlow({
                   className="mt-0.5 accent-primary h-4 w-4 shrink-0" />
                 <span className="text-sm">
                   I have read and agree to the{' '}
-                  <a href="https://pocketnote.com.au/terms" target="_blank" rel="noopener noreferrer"
+                  <a href="https://edgetutors.com.au/terms" target="_blank" rel="noopener noreferrer"
                     className="text-primary underline hover:opacity-80">
                     Terms of Service
                   </a>
@@ -623,7 +623,7 @@ export default function OnboardingFlow({
                   className="mt-0.5 accent-primary h-4 w-4 shrink-0" />
                 <span className="text-sm">
                   I have read and agree to the{' '}
-                  <a href="https://pocketnote.com.au/privacy" target="_blank" rel="noopener noreferrer"
+                  <a href="https://edgetutors.com.au/privacy" target="_blank" rel="noopener noreferrer"
                     className="text-primary underline hover:opacity-80">
                     Privacy Policy
                   </a>
@@ -635,7 +635,7 @@ export default function OnboardingFlow({
                   className="mt-0.5 accent-primary h-4 w-4 shrink-0" />
                 <span className="text-sm">
                   I have read and agree to the{' '}
-                  <a href="https://pocketnote.com.au/code-of-conduct/" target="_blank" rel="noopener noreferrer"
+                  <a href="https://edgetutors.com.au/code-of-conduct/" target="_blank" rel="noopener noreferrer"
                     className="text-primary underline hover:opacity-80">
                     Tutor Code of Conduct
                   </a>
@@ -647,7 +647,7 @@ export default function OnboardingFlow({
                   className="mt-0.5 accent-primary h-4 w-4 shrink-0" />
                 <span className="text-sm">
                   I have read and agree to the{' '}
-                  <a href="https://pocketnote.com.au/child-safety/" target="_blank" rel="noopener noreferrer"
+                  <a href="https://edgetutors.com.au/child-safety/" target="_blank" rel="noopener noreferrer"
                     className="text-primary underline hover:opacity-80">
                     Child Safety Policy
                   </a>

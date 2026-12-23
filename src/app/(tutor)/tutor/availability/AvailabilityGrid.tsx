@@ -106,7 +106,7 @@ export default function AvailabilityGrid({
               This slot overlapped with upcoming session{conflictWarning.length !== 1 ? 's' : ''}
             </p>
             <p className="text-sm text-amber-700 mt-0.5 mb-3">
-              The Pocketnote team has been notified and will follow up. These sessions are still scheduled.
+              The Edge Tutors team has been notified and will follow up. These sessions are still scheduled.
             </p>
             <ul className="space-y-1">
               {conflictWarning.map((c, i) => (

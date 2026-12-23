@@ -183,7 +183,7 @@ export default function ProfileForm({ tutor }: { tutor: any }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Legal name">
             <p className="text-sm py-2 px-3 bg-muted/40 rounded-md text-foreground">{tutor.legal_name}</p>
-            <p className="text-xs text-muted-foreground mt-1">Used on invoices. Contact Pocketnote to update.</p>
+            <p className="text-xs text-muted-foreground mt-1">Used on invoices. Contact Edge Tutors to update.</p>
           </Field>
           <Field label="Email">
             <p className="text-sm py-2 px-3 bg-muted/40 rounded-md text-foreground">{tutor.email}</p>

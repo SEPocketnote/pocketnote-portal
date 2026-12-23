@@ -111,7 +111,7 @@ export default async function AdminDashboard({
         <div className="absolute -top-6 -right-6 w-32 h-32 bg-white/10 rounded-full" />
         <div className="absolute -bottom-8 -right-2 w-24 h-24 bg-white/5 rounded-full" />
         <h1 className="text-2xl font-bold mb-1 relative">Welcome back</h1>
-        <p className="text-white/80 text-sm relative">Here&apos;s what&apos;s happening at Pocketnote.</p>
+        <p className="text-white/80 text-sm relative">Here&apos;s what&apos;s happening at Edge Tutors.</p>
         <div className="flex flex-wrap gap-5 mt-4 relative">
           {(newEnquiries ?? 0) > 0 && (
             <div className="bg-white/15 rounded-xl px-4 py-2.5 text-center">

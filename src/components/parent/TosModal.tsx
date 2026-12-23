@@ -28,7 +28,7 @@ export default function TosModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
         <div className="text-center mb-6">
-          <span className="text-2xl font-bold text-primary tracking-tight">Pocketnote</span>
+          <img src="/brand/logo.png" alt="Edge Tutors" className="h-7 w-auto mx-auto" />
           <h2 className="text-xl font-bold mt-4 mb-2">Welcome to your parent portal</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Before you continue, please read and accept our Terms of Service and Privacy Policy.
@@ -37,9 +37,9 @@ export default function TosModal() {
 
         <div className="bg-muted/40 rounded-xl p-4 mb-6 max-h-44 overflow-y-auto text-sm text-foreground/80 leading-relaxed space-y-3">
           <p>
-            By using Pocketnote you agree to our{' '}
+            By using Edge Tutors you agree to our{' '}
             <a
-              href="https://pocketnote.com.au/terms-service/"
+              href="https://edgetutors.com.au/terms-service/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"
@@ -48,7 +48,7 @@ export default function TosModal() {
             </a>{' '}
             and{' '}
             <a
-              href="https://pocketnote.com.au/privacy/"
+              href="https://edgetutors.com.au/privacy/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline"
@@ -62,8 +62,8 @@ export default function TosModal() {
           </p>
           <p>
             You can contact us at any time at{' '}
-            <a href="mailto:hello@pocketnote.com.au" className="text-primary underline">
-              hello@pocketnote.com.au
+            <a href="mailto:hello@edgetutors.com.au" className="text-primary underline">
+              hello@edgetutors.com.au
             </a>{' '}
             with questions about how we use your data.
           </p>

@@ -24,8 +24,8 @@ const OPTIONS = [
 ] as const
 
 const COLORS = {
-  sessions:  '#E05A4B',   // coral primary
-  enquiries: '#F4A836',   // amber
+  sessions:  '#FF7518',   // orange primary
+  enquiries: '#4A31A0',   // purple
   bookings:  '#6C9FE4',   // blue
 }
 

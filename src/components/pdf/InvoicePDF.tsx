@@ -1,10 +1,10 @@
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer'
 import { stateToTimezone, formatSessionFull, formatDateOnly } from '@/lib/timezone'
 
-const POCKETNOTE = {
-  name: 'Pocketnote',
+const COMPANY = {
+  name: 'Edge Tutors',
   abn: '91 693 195 836',
-  email: 'accounts@pocketnote.com.au',
+  email: 'accounts@edgetutors.com.au',
   phone: '0485 883 221',
 }
 
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 14,
     borderLeftWidth: 3,
-    borderLeftColor: '#be5a5a',
+    borderLeftColor: '#D25500',
   },
   partyLabel: {
     fontSize: 8,
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   partyLabelHighlight: {
     fontSize: 8,
     fontFamily: 'Helvetica-Bold',
-    color: '#be5a5a',
+    color: '#D25500',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     marginBottom: 6,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 14,
     fontFamily: 'Helvetica-Bold',
-    color: '#be5a5a',
+    color: '#D25500',
   },
   tableHeader: {
     flexDirection: 'row',
@@ -283,7 +283,7 @@ export function InvoicePDF({
           </View>
         </View>
 
-        {/* Parties — ISSUED BY (tutor) | ISSUED TO (Pocketnote) */}
+        {/* Parties — ISSUED BY (tutor) | ISSUED TO (Edge Tutors) */}
         <View style={styles.partiesRow}>
           {/* Issued by — tutor */}
           <View style={styles.partyCardHighlight}>
@@ -297,13 +297,13 @@ export function InvoicePDF({
             ) : null}
           </View>
 
-          {/* Issued to — Pocketnote */}
+          {/* Issued to — Edge Tutors */}
           <View style={styles.partyCard}>
             <Text style={styles.partyLabel}>Issued to</Text>
-            <Text style={styles.partyName}>{POCKETNOTE.name}</Text>
-            <Text style={styles.partyDetail}>ABN: {POCKETNOTE.abn}</Text>
-            <Text style={styles.partyDetail}>{POCKETNOTE.email}</Text>
-            <Text style={styles.partyDetail}>{POCKETNOTE.phone}</Text>
+            <Text style={styles.partyName}>{COMPANY.name}</Text>
+            <Text style={styles.partyDetail}>ABN: {COMPANY.abn}</Text>
+            <Text style={styles.partyDetail}>{COMPANY.email}</Text>
+            <Text style={styles.partyDetail}>{COMPANY.phone}</Text>
           </View>
         </View>
 
@@ -376,7 +376,7 @@ export function InvoicePDF({
 
         {/* Footer */}
         <View style={styles.footer} fixed>
-          <Text style={styles.footerText}>{POCKETNOTE.name}</Text>
+          <Text style={styles.footerText}>{COMPANY.name}</Text>
           <Text style={styles.footerText}>{invoiceTitle} #{shortId}</Text>
           <Text style={styles.footerText} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
         </View>

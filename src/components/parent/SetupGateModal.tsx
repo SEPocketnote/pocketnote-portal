@@ -26,11 +26,11 @@ function TosText({ showCardNote }: { showCardNote: boolean }) {
     <div className="bg-muted/40 rounded-xl p-4 mb-5 text-sm text-foreground/80 leading-relaxed space-y-2">
       <p>
         By continuing you agree to our{' '}
-        <a href="https://pocketnote.com.au/terms-service/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+        <a href="https://edgetutors.com.au/terms-service/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
           Terms of Service
         </a>{' '}
         and{' '}
-        <a href="https://pocketnote.com.au/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+        <a href="https://edgetutors.com.au/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">
           Privacy Policy
         </a>
         .
@@ -192,8 +192,8 @@ export default function SetupGateModal({ hasCard }: { hasCard: boolean }) {
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 max-h-[90vh] overflow-y-auto">
 
         <div className="text-center mb-6">
-          <span className="text-2xl font-bold text-primary tracking-tight">Pocketnote</span>
-          <h2 className="text-xl font-bold mt-4 mb-2">Welcome to the Pocketnote portal</h2>
+          <img src="/brand/logo.png" alt="Edge Tutors" className="h-7 w-auto mx-auto" />
+          <h2 className="text-xl font-bold mt-4 mb-2">Welcome to the Edge Tutors portal</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {hasCard
               ? 'Before you continue, please read and accept our Terms of Service and Privacy Policy.'
@@ -214,7 +214,7 @@ export default function SetupGateModal({ hasCard }: { hasCard: boolean }) {
             stripe={stripePromise}
             options={{
               clientSecret,
-              appearance: { theme: 'stripe', variables: { colorPrimary: '#E05A4B' } },
+              appearance: { theme: 'stripe', variables: { colorPrimary: '#FF7518' } },
             }}
           >
             <CardForm />

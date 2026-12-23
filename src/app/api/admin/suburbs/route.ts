@@ -31,7 +31,7 @@ export async function GET(request: Request) {
 
   const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
     headers: {
-      'User-Agent': 'Pocketnote Portal (pocketnote.com.au)',
+      'User-Agent': 'Edge Tutors Portal (edgetutors.com.au)',
       'Accept-Language': 'en',
     },
     next: { revalidate: 3600 },

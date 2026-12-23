@@ -19,7 +19,7 @@ export default async function ParentDashboard() {
   if (!parent) {
     return (
       <div className="text-center py-16">
-        <h1 className="text-xl font-semibold mb-2">Welcome to Pocketnote</h1>
+        <h1 className="text-xl font-semibold mb-2">Welcome to Edge Tutors</h1>
         <p className="text-muted-foreground text-sm">
           Your account is being set up. You&apos;ll receive an email once your first session is booked.
         </p>
