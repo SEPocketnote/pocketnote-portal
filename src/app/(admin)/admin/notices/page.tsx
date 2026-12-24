@@ -1,9 +1,11 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import NoticesClient from './NoticesClient'
 
 export const dynamic = 'force-dynamic'
 
 export default async function NoticesPage() {
+  await requireAdmin()
   const admin = createAdminClient()
 
   const { data: notices } = await admin

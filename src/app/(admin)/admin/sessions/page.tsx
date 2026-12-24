@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { tutorDisplayName } from '@/lib/tutor-display'
@@ -10,6 +11,7 @@ export default async function SessionsPage({
 }: {
   searchParams: Promise<{ filter?: string; tutor?: string }>
 }) {
+  await requireAdmin()
   const { filter: filterParam, tutor: tutorParam } = await searchParams
   const filter: Filter = (filterParam as Filter) ?? 'upcoming'
 

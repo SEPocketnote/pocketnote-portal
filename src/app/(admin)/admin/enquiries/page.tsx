@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
@@ -19,6 +20,7 @@ export default async function EnquiriesPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string; sort?: string; dir?: string }>
 }) {
+  await requireAdmin()
   const { status, q, sort, dir } = await searchParams
   const supabase = await createClient()
 

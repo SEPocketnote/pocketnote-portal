@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import RateTiersList from './RateTiersList'
@@ -5,6 +6,7 @@ import RateTiersList from './RateTiersList'
 export const dynamic = 'force-dynamic'
 
 export default async function RateTiersPage() {
+  await requireAdmin()
   const supabase = await createClient()
   const admin = createAdminClient()
 

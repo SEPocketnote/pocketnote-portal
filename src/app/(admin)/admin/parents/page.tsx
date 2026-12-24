@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
 import { UserPlus } from 'lucide-react'
@@ -6,6 +7,7 @@ import ParentsSearch from './ParentsSearch'
 export const dynamic = 'force-dynamic'
 
 export default async function ParentsPage() {
+  await requireAdmin()
   const admin = createAdminClient()
 
   const { data: parents } = await admin

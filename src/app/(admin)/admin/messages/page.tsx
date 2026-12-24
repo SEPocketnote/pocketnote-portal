@@ -1,8 +1,10 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { format } from 'date-fns'
 
 export default async function AdminMessagesPage() {
+  await requireAdmin()
   const supabase = await createClient()
 
   const [{ data: bookings }, { data: messages }] = await Promise.all([

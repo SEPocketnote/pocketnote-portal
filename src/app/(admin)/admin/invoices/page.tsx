@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { format } from 'date-fns'
@@ -15,6 +16,7 @@ const STATUS_STYLES: Record<string, string> = {
 }
 
 export default async function AdminInvoicesPage() {
+  await requireAdmin()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null

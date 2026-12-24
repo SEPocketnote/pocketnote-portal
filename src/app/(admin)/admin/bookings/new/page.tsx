@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
@@ -8,6 +9,7 @@ export default async function NewBookingPage({
 }: {
   searchParams: Promise<{ from?: string; parentId?: string }>
 }) {
+  await requireAdmin()
   const { from, parentId } = await searchParams
   const supabase = await createClient()
   const admin = createAdminClient()

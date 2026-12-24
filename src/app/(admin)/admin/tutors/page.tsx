@@ -1,8 +1,10 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import TutorsSearch from './TutorsSearch'
 
 export default async function TutorsPage() {
+  await requireAdmin()
   const supabase = await createClient()
 
   const { data: tutors } = await supabase

@@ -1,8 +1,10 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
 import { format } from 'date-fns'
 
 export default async function PaymentsPage() {
+  await requireAdmin()
   const admin = createAdminClient()
 
   const { data: payments } = await admin

@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -7,6 +8,7 @@ import InvoiceActions from './InvoiceActions'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminInvoiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin()
   const { id } = await params
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()

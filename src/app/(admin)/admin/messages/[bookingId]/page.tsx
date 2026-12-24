@@ -1,9 +1,11 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import MessageThread from '@/components/messages/MessageThread'
 
 export default async function AdminThreadPage({ params }: { params: Promise<{ bookingId: string }> }) {
+  await requireAdmin()
   const { bookingId } = await params
   const supabase = await createClient()
   const admin = createAdminClient()

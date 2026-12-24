@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { format } from 'date-fns'
@@ -8,6 +9,7 @@ import UsersSearch from './UsersSearch'
 export const dynamic = 'force-dynamic'
 
 export default async function UsersPage() {
+  await requireAdmin()
   const supabase = await createClient()
   const { data: { user: me } } = await supabase.auth.getUser()
 

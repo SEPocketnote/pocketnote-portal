@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { format, startOfDay, endOfDay, addDays, subWeeks, startOfWeek } from 'date-fns'
@@ -23,6 +24,7 @@ export default async function AdminDashboard({
 }: {
   searchParams: Promise<{ period?: string }>
 }) {
+  await requireAdmin()
   const { period: rawPeriod = 'fortnight' } = await searchParams
   const period = rawPeriod in PERIOD_DAYS ? rawPeriod : 'fortnight'
   const days = PERIOD_DAYS[period]

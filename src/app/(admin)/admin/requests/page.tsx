@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -8,6 +9,7 @@ import AddressRequestCard from './AddressRequestCard'
 export const dynamic = 'force-dynamic'
 
 export default async function RequestsPage() {
+  await requireAdmin()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')

@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/require-admin'
 import { notFound } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
@@ -35,6 +36,7 @@ function scheduleLabel(booking: any) {
 }
 
 export default async function ParentDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin()
   const { id } = await params
   const admin = createAdminClient()
 
