@@ -20,6 +20,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true })
   }
 
+  // Make sure an auth account exists for this allowlisted email, so login keeps
+  // working when public sign-ups are disabled in Supabase.
+  await ensureAuthUser(normalised)
+
   const supabase = await createClient()
   await supabase.auth.signInWithOtp({
     email: normalised,
@@ -29,6 +33,16 @@ export async function POST(request: Request) {
   })
 
   return NextResponse.json({ ok: true })
+}
+
+// Creates the auth user with the service role if it doesn't exist yet.
+// An "already registered" error just means the account exists, which is fine.
+async function ensureAuthUser(email: string) {
+  const admin = createAdminClient()
+  const { error } = await admin.auth.admin.createUser({ email, email_confirm: true })
+  if (error && error.code !== 'email_exists' && !error.message?.includes('already been registered')) {
+    console.error('[auth/otp] could not ensure auth user:', error.message)
+  }
 }
 
 async function isAuthorisedEmail(email: string): Promise<boolean> {

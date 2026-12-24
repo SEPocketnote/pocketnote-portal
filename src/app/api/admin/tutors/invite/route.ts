@@ -16,9 +16,18 @@ export async function POST(request: Request) {
   const admin = createAdminClient()
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
+  const normalisedEmail = email.toLowerCase().trim()
+
+  // Create the auth account first if needed, so the magic link works when public
+  // sign-ups are disabled. "Already registered" just means it exists.
+  const { error: createError } = await admin.auth.admin.createUser({ email: normalisedEmail, email_confirm: true })
+  if (createError && createError.code !== 'email_exists' && !createError.message?.includes('already been registered')) {
+    console.error('[invite] could not ensure auth user:', createError.message)
+  }
+
   const { data: linkData } = await admin.auth.admin.generateLink({
     type: 'magiclink',
-    email: email.toLowerCase().trim(),
+    email: normalisedEmail,
   })
   const tokenHash = linkData?.properties?.hashed_token
   const inviteUrl = tokenHash ? `${siteUrl}/auth/confirm?token_hash=${tokenHash}&type=magiclink` : undefined
