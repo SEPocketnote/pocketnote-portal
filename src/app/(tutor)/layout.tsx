@@ -1,9 +1,19 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import TutorNav from '@/components/tutor/TutorNav'
 import { tutorDisplayName } from '@/lib/tutor-display'
+import PortalLoader from '@/components/PortalLoader'
 
-export default async function TutorLayout({ children }: { children: React.ReactNode }) {
+export default function TutorLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<PortalLoader />}>
+      <TutorShell>{children}</TutorShell>
+    </Suspense>
+  )
+}
+
+async function TutorShell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 

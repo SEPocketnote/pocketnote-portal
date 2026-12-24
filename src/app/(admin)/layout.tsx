@@ -1,21 +1,21 @@
-import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
+import { requireAdmin } from '@/lib/require-admin'
 import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase/server'
 import AdminNav from '@/components/admin/AdminNav'
+import PortalLoader from '@/components/PortalLoader'
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<PortalLoader />}>
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
+  )
+}
+
+async function AdminShell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-
-  if (!user) redirect('/login')
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single()
-
-  if (profile?.role !== 'admin') redirect('/login')
+  const user = await requireAdmin()
 
   const cookieStore = await cookies()
   const lastSeenInvoices = cookieStore.get('invoices_last_seen')?.value

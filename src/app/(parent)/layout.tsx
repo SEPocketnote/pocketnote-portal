@@ -1,11 +1,21 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { stripe } from '@/lib/stripe'
 import ParentNav from '@/components/parent/ParentNav'
 import SetupGateModal from '@/components/parent/SetupGateModal'
+import PortalLoader from '@/components/PortalLoader'
 
-export default async function ParentLayout({ children }: { children: React.ReactNode }) {
+export default function ParentLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<PortalLoader />}>
+      <ParentShell>{children}</ParentShell>
+    </Suspense>
+  )
+}
+
+async function ParentShell({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 

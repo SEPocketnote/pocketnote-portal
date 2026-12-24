@@ -23,8 +23,15 @@ export async function middleware(request: NextRequest) {
     { cookies: cookieMethods },
   )
 
-  // Refresh session
-  await supabase.auth.getUser()
+  // Refresh the session if needed. getClaims checks the token's signature here
+  // instead of asking Supabase each time; pages still do the full check.
+  const { data, error } = await supabase.auth.getClaims()
+
+  // No session at all: go straight to login. On an error, carry on and let the
+  // page's own check decide, so a network blip doesn't sign anyone out.
+  if (!data && !error && /^\/(admin|tutor|parent)(\/|$)/.test(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
 
   // Track when admin last viewed the invoices list
   if (request.nextUrl.pathname === '/admin/invoices') {
