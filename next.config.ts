@@ -19,6 +19,22 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          // Only our own sites may show the portal inside a frame
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self' https://edgetutors.com.au https://www.edgetutors.com.au",
+          },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+    ]
+  },
   serverExternalPackages: ['@react-pdf/renderer'],
   images: {
     remotePatterns: [

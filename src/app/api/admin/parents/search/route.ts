@@ -10,7 +10,8 @@ export async function GET(request: Request) {
   if (profile?.role !== 'admin') return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
   const { searchParams } = new URL(request.url)
-  const q = searchParams.get('q')?.trim() ?? ''
+  // Commas, brackets, quotes and backslashes have special meaning in the .or() filter below
+  const q = (searchParams.get('q') ?? '').replace(/[,()"\\]/g, ' ').trim()
   if (q.length < 2) return NextResponse.json([])
 
   const admin = createAdminClient()

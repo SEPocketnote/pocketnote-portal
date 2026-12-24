@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     .from('session_change_requests')
     .insert({
       session_id: d.sessionId,
-      booking_id: d.bookingId,
+      booking_id: session.booking_id,
       parent_id: parent.id,
       request_type: d.requestType,
       parent_note: d.parentNote ?? null,

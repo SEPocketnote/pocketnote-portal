@@ -8,7 +8,7 @@ import { stateToTimezone, formatSessionFull } from '@/lib/timezone'
 // in the next 20–32 hours that hasn't already had a reminder sent.
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
   }
 

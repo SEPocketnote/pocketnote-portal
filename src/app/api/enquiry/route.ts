@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { corsHeaders } from '@/lib/cors'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { createBrevoDeal, sendEnquiryNotification, upsertBrevoContact } from '@/lib/brevo'
 import { sendMetaLeadEvent } from '@/lib/meta-capi'
 import { z } from 'zod'
@@ -11,18 +11,18 @@ export async function OPTIONS(request: Request) {
 }
 
 const EnquirySchema = z.object({
-  parentName: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  studentName: z.string().min(1),
-  yearLevel: z.string().min(1),
-  subjects: z.array(z.string()).min(1),
-  location: z.string().min(1),
-  postcode: z.string().optional(),
+  parentName: z.string().min(1).max(200),
+  email: z.string().max(320).email(),
+  phone: z.string().max(50).optional(),
+  studentName: z.string().min(1).max(200),
+  yearLevel: z.string().min(1).max(100),
+  subjects: z.array(z.string().max(200)).min(1).max(50),
+  location: z.string().min(1).max(500),
+  postcode: z.string().max(20).optional(),
   modePreference: z.enum(['in-person', 'online', 'either']),
-  preferredDays: z.array(z.string()).optional(),
-  preferredTimes: z.string().optional(),
-  howHeard: z.string().optional(),
+  preferredDays: z.array(z.string().max(100)).max(50).optional(),
+  preferredTimes: z.string().max(2000).optional(),
+  howHeard: z.string().max(2000).optional(),
   eventId: z.string().uuid().optional(),
 })
 
@@ -36,9 +36,9 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data
-  const supabase = await createClient()
+  const admin = createAdminClient()
 
-  const { error: dbError } = await supabase.from('enquiries').insert({
+  const { error: dbError } = await admin.from('enquiries').insert({
     parent_name: data.parentName,
     email: data.email,
     phone: data.phone,

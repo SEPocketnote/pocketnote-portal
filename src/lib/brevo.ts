@@ -6,6 +6,17 @@ const LOGO_IMG = `<img src="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localh
 // The sending subdomain doesn't receive mail, so replies go to the main mailbox.
 const REPLY_TO = { email: 'hello@edgetutors.com.au', name: 'Edge Tutors' }
 
+// Names, notes and enquiry answers are typed in by people, so escape them
+// before they go into email HTML. Subjects are plain text: don't escape those.
+function esc(value: string | null | undefined): string {
+  return (value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 async function brevoRequest(path: string, body: unknown) {
   const res = await fetch(`${BASE}${path}`, {
     method: 'POST',
@@ -88,7 +99,7 @@ export async function sendTutorInvite({ name, email, inviteUrl }: { name: string
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Welcome, ${firstName}!</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Welcome, ${esc(firstName)}!</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:32px;text-align:center;">
@@ -156,7 +167,7 @@ export async function sendTutorApprovedEmail({ name, email }: { name: string; em
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">You&apos;re approved, ${firstName}!</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">You&apos;re approved, ${esc(firstName)}!</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:32px;text-align:center;">
@@ -245,16 +256,16 @@ export async function sendParentWelcome({
 
             <tr><td style="padding-bottom:12px;text-align:center;">
               <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">
-                ${isBookingConfirm ? `Sessions confirmed, ${firstName}!` : `Welcome, ${firstName}!`}
+                ${isBookingConfirm ? `Sessions confirmed, ${esc(firstName)}!` : `Welcome, ${esc(firstName)}!`}
               </h1>
             </td></tr>
 
             ${isBookingConfirm ? `
             <tr><td style="padding-bottom:20px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">
-                Your sessions with <strong>${tutorName}</strong> are confirmed.
+                Your sessions with <strong>${esc(tutorName)}</strong> are confirmed.
               </p>
-              ${firstSession ? `<p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${firstSession}</strong></p>` : ''}
+              ${firstSession ? `<p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${esc(firstSession)}</strong></p>` : ''}
             </td></tr>
             ` : ''}
 
@@ -337,19 +348,19 @@ export async function sendMessageNotification({
 
             <tr><td style="padding-bottom:12px;text-align:center;">
               <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">
-                New message from ${senderName}
+                New message from ${esc(senderName)}
               </h1>
             </td></tr>
 
             <tr><td style="padding-bottom:24px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#6b7280;line-height:1.6;">
-                Hi ${firstName}, you have a new message waiting for you.
+                Hi ${esc(firstName)}, you have a new message waiting for you.
               </p>
             </td></tr>
 
             <tr><td style="padding-bottom:28px;">
               <div style="background-color:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;">
-                <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;font-style:italic;">${preview}</p>
+                <p style="margin:0;font-size:14px;color:#374151;line-height:1.6;font-style:italic;">${esc(preview)}</p>
               </div>
             </td></tr>
 
@@ -473,7 +484,7 @@ export async function sendSessionReminder({
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Session tomorrow, ${firstName}</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Session tomorrow, ${esc(firstName)}</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:28px;text-align:center;">
@@ -487,19 +498,19 @@ export async function sendSessionReminder({
                 <table width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Student</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${studentName}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(studentName)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Tutor</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${tutorName}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(tutorName)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">When</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${sessionDatetime}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(sessionDatetime)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;">Where</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;">${modeLabel}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;">${esc(modeLabel)}</td>
                   </tr>
                 </table>
               </div>
@@ -583,7 +594,7 @@ export async function sendCancellationNotification({
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Session cancelled, ${firstName}</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Session cancelled, ${esc(firstName)}</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:28px;text-align:center;">
@@ -597,19 +608,19 @@ export async function sendCancellationNotification({
                 <table width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Student</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${studentName}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(studentName)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">Tutor</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${tutorName}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(tutorName)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;padding-bottom:6px;">When</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${sessionDatetime}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;padding-bottom:6px;">${esc(sessionDatetime)}</td>
                   </tr>
                   <tr>
                     <td style="font-size:13px;color:#6b7280;">Where</td>
-                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;">${modeLabel}</td>
+                    <td style="font-size:13px;font-weight:600;color:#111827;text-align:right;">${esc(modeLabel)}</td>
                   </tr>
                 </table>
               </div>
@@ -740,21 +751,21 @@ export async function sendInvoiceStatusEmail({
   const config = {
     approved: {
       subject: `Invoice #${invoiceRef} approved`,
-      heading: `Invoice approved, ${firstName}`,
+      heading: `Invoice approved, ${esc(firstName)}`,
       body: `Your invoice of <strong>${totalDisplay}</strong> has been approved by Edge Tutors admin. Payment will be processed in the next payment cycle.`,
       accent: '#3b82f6',
     },
     paid: {
       subject: `Invoice #${invoiceRef} — payment sent`,
-      heading: `Payment sent, ${firstName}!`,
+      heading: `Payment sent, ${esc(firstName)}!`,
       body: `Great news — your invoice of <strong>${totalDisplay}</strong> has been marked as paid. Please allow 1–3 business days for it to appear in your account.`,
       accent: '#10b981',
     },
     rejected: {
       subject: `Invoice #${invoiceRef} — action required`,
-      heading: `Invoice returned, ${firstName}`,
+      heading: `Invoice returned, ${esc(firstName)}`,
       body: rejectionReason
-        ? `Your invoice of <strong>${totalDisplay}</strong> has been returned by admin with the following note:<br/><br/><em>${rejectionReason}</em><br/><br/>Please review and resubmit.`
+        ? `Your invoice of <strong>${totalDisplay}</strong> has been returned by admin with the following note:<br/><br/><em>${esc(rejectionReason)}</em><br/><br/>Please review and resubmit.`
         : `Your invoice of <strong>${totalDisplay}</strong> has been returned by admin. Please review and resubmit.`,
       accent: '#ef4444',
     },
@@ -857,14 +868,14 @@ export async function sendBookingConfirmation({
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Sessions confirmed, ${firstName}!</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Sessions confirmed, ${esc(firstName)}!</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:20px;text-align:center;">
               <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">
-                Your sessions with <strong>${tutorName}</strong> are confirmed.
+                Your sessions with <strong>${esc(tutorName)}</strong> are confirmed.
               </p>
-              <p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${firstSession}</strong></p>
+              <p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${esc(firstSession)}</strong></p>
             </td></tr>
 
             <tr><td style="padding-bottom:32px;text-align:center;">
@@ -953,12 +964,12 @@ export async function sendNoticeEmail({
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
 
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Hi ${firstName},</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">Hi ${esc(firstName)},</h1>
             </td></tr>
 
             <tr><td style="padding-bottom:28px;">
               <div style="background-color:#f9f8f6;border-left:3px solid ${accentMap[type]};border-radius:0 8px 8px 0;padding:16px 20px;">
-                <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">${message}</p>
+                <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">${esc(message)}</p>
               </div>
             </td></tr>
 
@@ -1029,13 +1040,13 @@ export async function sendChangeRequestAdminAlert(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">${typeLabel}</h1>
-          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${data.parentName} has submitted a request that needs your action.</p>
+          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${esc(data.parentName)} has submitted a request that needs your action.</p>
           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9f8f6;border-radius:10px;padding:4px;">
-            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Student</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.studentName}</td></tr>
-            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Session</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.sessionDate}</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Student</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.studentName)}</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Session</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.sessionDate)}</td></tr>
             <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Type</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.requestType === 'reschedule' ? 'Reschedule' : 'Cancellation'}</td></tr>
-            ${data.proposedDatetime ? `<tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Proposed time</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.proposedDatetime}</td></tr>` : ''}
-            ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.parentNote}</td></tr>` : ''}
+            ${data.proposedDatetime ? `<tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Proposed time</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.proposedDatetime)}</td></tr>` : ''}
+            ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.parentNote)}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
             <a href="${requestUrl}" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
@@ -1072,11 +1083,11 @@ export async function sendChangeRequestResolution(data: {
 
   const bodyText = data.approved
     ? data.requestType === 'reschedule' && data.newDatetime
-      ? `Your session for ${data.studentName} has been rescheduled to <strong>${data.newDatetime}</strong>.`
+      ? `Your session for ${esc(data.studentName)} has been rescheduled to <strong>${esc(data.newDatetime)}</strong>.`
       : data.requestType === 'cancellation'
-      ? `The session for ${data.studentName} on ${data.sessionDate} has been cancelled.`
-      : `Your request for ${data.studentName}'s session on ${data.sessionDate} has been approved.`
-    : `Unfortunately we weren't able to accommodate your request for ${data.studentName}'s session on ${data.sessionDate}. Please get in touch if you'd like to discuss alternatives.`
+      ? `The session for ${esc(data.studentName)} on ${esc(data.sessionDate)} has been cancelled.`
+      : `Your request for ${esc(data.studentName)}'s session on ${esc(data.sessionDate)} has been approved.`
+    : `Unfortunately we weren't able to accommodate your request for ${esc(data.studentName)}'s session on ${esc(data.sessionDate)}. Please get in touch if you'd like to discuss alternatives.`
 
   await brevoRequest('/smtp/email', {
     sender: { email: 'hello@email.edgetutors.com.au', name: 'Edge Tutors' },
@@ -1094,9 +1105,9 @@ export async function sendChangeRequestResolution(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">${heading}</h1>
-          <p style="margin:0 0 16px;font-size:15px;color:#374151;line-height:1.6;">Hi ${firstName},</p>
+          <p style="margin:0 0 16px;font-size:15px;color:#374151;line-height:1.6;">Hi ${esc(firstName)},</p>
           <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">${bodyText}</p>
-          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
+          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${esc(data.adminNote)}</p></div>` : ''}
           <a href="${siteUrl}/parent" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my sessions</a>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
@@ -1136,11 +1147,11 @@ export async function sendAddressChangeAdminAlert(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Address update request</h1>
-          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${data.parentName} has requested a session address update.</p>
+          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${esc(data.parentName)} has requested a session address update.</p>
           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9f8f6;border-radius:10px;">
-            ${data.currentAddress ? `<tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Current address</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.currentAddress}</td></tr>` : ''}
-            <tr><td style="padding:10px 16px;${data.parentNote ? 'border-bottom:1px solid #f0eeeb;' : ''}"><strong style="font-size:13px;color:#374151;">Proposed address</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.proposedAddress}</td></tr>
-            ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.parentNote}</td></tr>` : ''}
+            ${data.currentAddress ? `<tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Current address</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.currentAddress)}</td></tr>` : ''}
+            <tr><td style="padding:10px 16px;${data.parentNote ? 'border-bottom:1px solid #f0eeeb;' : ''}"><strong style="font-size:13px;color:#374151;">Proposed address</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.proposedAddress)}</td></tr>
+            ${data.parentNote ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Note</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.parentNote)}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
             <a href="${siteUrl}/admin/requests" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">Review request</a>
@@ -1182,12 +1193,12 @@ export async function sendAddressChangeTutorAlert(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Session address updated</h1>
-          <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${firstName}, the in-person session address for <strong>${data.studentName}</strong> (${data.parentName}) has been updated.</p>
+          <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${esc(firstName)}, the in-person session address for <strong>${esc(data.studentName)}</strong> (${esc(data.parentName)}) has been updated.</p>
           <div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;">
             <p style="margin:0 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">New address</p>
-            <p style="margin:0;font-size:15px;color:#111827;font-weight:500;">${data.newAddress}</p>
+            <p style="margin:0;font-size:15px;color:#111827;font-weight:500;">${esc(data.newAddress)}</p>
           </div>
-          ${data.adminNote ? `<p style="font-size:14px;color:#374151;font-style:italic;margin-bottom:24px;">${data.adminNote}</p>` : ''}
+          ${data.adminNote ? `<p style="font-size:14px;color:#374151;font-style:italic;margin-bottom:24px;">${esc(data.adminNote)}</p>` : ''}
           <p style="margin:0;font-size:14px;color:#6b7280;">Please make note of this updated address for your upcoming sessions. If you have any questions, reply to this email.</p>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
@@ -1226,11 +1237,11 @@ export async function sendAddressChangeResolution(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#111827;">${heading}</h1>
-          <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${firstName},${data.approved
-            ? ` your session address has been updated to <strong>${data.proposedAddress}</strong>. Your tutor has been notified.`
+          <p style="margin:0 0 24px;font-size:15px;color:#374151;line-height:1.6;">Hi ${esc(firstName)},${data.approved
+            ? ` your session address has been updated to <strong>${esc(data.proposedAddress)}</strong>. Your tutor has been notified.`
             : " we weren't able to update your session address at this time. Please get in touch if you'd like to discuss further."
           }</p>
-          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${data.adminNote}</p></div>` : ''}
+          ${data.adminNote ? `<div style="background:#f9f8f6;border-left:3px solid #FF7518;border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#374151;font-style:italic;">${esc(data.adminNote)}</p></div>` : ''}
           <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/parent/account" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View my account</a>
         </td></tr>
         <tr><td style="padding-top:28px;" align="center">
@@ -1252,7 +1263,7 @@ export async function sendAvailabilityConflictAdmin(data: {
 }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   const rows = data.conflicts.map(c =>
-    `<tr><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${c.studentName}</td><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${c.sessionDate}</td></tr>`
+    `<tr><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${esc(c.studentName)}</td><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${esc(c.sessionDate)}</td></tr>`
   ).join('')
 
   await brevoRequest('/smtp/email', {
@@ -1272,7 +1283,7 @@ export async function sendAvailabilityConflictAdmin(data: {
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Availability conflict</h1>
           <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">
-            <strong>${data.tutorName}</strong> removed the availability slot <strong>${data.slotLabel}</strong>,
+            <strong>${esc(data.tutorName)}</strong> removed the availability slot <strong>${esc(data.slotLabel)}</strong>,
             which overlaps with the following upcoming session${data.conflicts.length !== 1 ? 's' : ''}:
           </p>
           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9f8f6;border-radius:10px;">
@@ -1282,7 +1293,7 @@ export async function sendAvailabilityConflictAdmin(data: {
             </tr>
             ${rows}
           </table>
-          <p style="margin:24px 0 0;font-size:13px;color:#6b7280;">Please follow up with ${data.tutorName} (${data.tutorEmail}) to confirm these sessions are still going ahead.</p>
+          <p style="margin:24px 0 0;font-size:13px;color:#6b7280;">Please follow up with ${esc(data.tutorName)} (${esc(data.tutorEmail)}) to confirm these sessions are still going ahead.</p>
           <div style="margin-top:24px;text-align:center;">
             <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutor</a>
           </div>
@@ -1304,7 +1315,7 @@ export async function sendAvailabilityConflictTutor(data: {
   conflicts: Array<{ studentName: string; sessionDate: string }>
 }) {
   const rows = data.conflicts.map(c =>
-    `<tr><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${c.studentName}</td><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${c.sessionDate}</td></tr>`
+    `<tr><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${esc(c.studentName)}</td><td style="padding:8px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f0eeeb;">${esc(c.sessionDate)}</td></tr>`
   ).join('')
 
   await brevoRequest('/smtp/email', {
@@ -1323,7 +1334,7 @@ export async function sendAvailabilityConflictTutor(data: {
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Availability change notice</h1>
           <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">
-            Hi ${data.tutorName}, you removed the availability slot <strong>${data.slotLabel}</strong>.
+            Hi ${esc(data.tutorName)}, you removed the availability slot <strong>${esc(data.slotLabel)}</strong>.
             We noticed this overlaps with the following upcoming session${data.conflicts.length !== 1 ? 's' : ''}:
           </p>
           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9f8f6;border-radius:10px;">
@@ -1371,18 +1382,18 @@ export async function sendEnquiryNotification(data: {
     htmlContent: `
       <h2>New Enquiry</h2>
       <table cellpadding="6" style="font-family:sans-serif;font-size:14px">
-        <tr><td><strong>Parent</strong></td><td>${data.parentName}</td></tr>
-        <tr><td><strong>Email</strong></td><td>${data.email}</td></tr>
-        <tr><td><strong>Phone</strong></td><td>${data.phone || '—'}</td></tr>
-        <tr><td><strong>Student</strong></td><td>${data.studentName}</td></tr>
-        <tr><td><strong>Year level</strong></td><td>${data.yearLevel}</td></tr>
-        <tr><td><strong>Subjects</strong></td><td>${data.subjects.join(', ')}</td></tr>
-        <tr><td><strong>Location</strong></td><td>${data.location}</td></tr>
-        ${data.postcode ? `<tr><td><strong>Postcode</strong></td><td>${data.postcode}</td></tr>` : ''}
-        <tr><td><strong>Mode</strong></td><td>${data.modePreference}</td></tr>
-        <tr><td><strong>Preferred days</strong></td><td>${data.preferredDays?.join(', ') || '—'}</td></tr>
-        <tr><td><strong>Preferred times</strong></td><td>${data.preferredTimes || '—'}</td></tr>
-        <tr><td><strong>How heard</strong></td><td>${data.howHeard || '—'}</td></tr>
+        <tr><td><strong>Parent</strong></td><td>${esc(data.parentName)}</td></tr>
+        <tr><td><strong>Email</strong></td><td>${esc(data.email)}</td></tr>
+        <tr><td><strong>Phone</strong></td><td>${esc(data.phone || '—')}</td></tr>
+        <tr><td><strong>Student</strong></td><td>${esc(data.studentName)}</td></tr>
+        <tr><td><strong>Year level</strong></td><td>${esc(data.yearLevel)}</td></tr>
+        <tr><td><strong>Subjects</strong></td><td>${esc(data.subjects.join(', '))}</td></tr>
+        <tr><td><strong>Location</strong></td><td>${esc(data.location)}</td></tr>
+        ${data.postcode ? `<tr><td><strong>Postcode</strong></td><td>${esc(data.postcode)}</td></tr>` : ''}
+        <tr><td><strong>Mode</strong></td><td>${esc(data.modePreference)}</td></tr>
+        <tr><td><strong>Preferred days</strong></td><td>${esc(data.preferredDays?.join(', ') || '—')}</td></tr>
+        <tr><td><strong>Preferred times</strong></td><td>${esc(data.preferredTimes || '—')}</td></tr>
+        <tr><td><strong>How heard</strong></td><td>${esc(data.howHeard || '—')}</td></tr>
       </table>
     `,
   })
@@ -1429,18 +1440,18 @@ export async function sendTutorBookingNotification({
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 40px 36px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr><td style="padding-bottom:12px;text-align:center;">
-              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">New enrolment, ${firstName}!</h1>
+              <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;line-height:1.3;">New enrolment, ${esc(firstName)}!</h1>
             </td></tr>
             <tr><td style="padding-bottom:24px;text-align:center;">
-              <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">You have a new student: <strong>${studentName}</strong></p>
-              <p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${firstSession}</strong></p>
+              <p style="margin:0;font-size:15px;color:#374151;line-height:1.6;">You have a new student: <strong>${esc(studentName)}</strong></p>
+              <p style="margin:8px 0 0;font-size:14px;color:#6b7280;">First session: <strong>${esc(firstSession)}</strong></p>
             </td></tr>
             <tr><td style="padding-bottom:24px;">
               <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f9f8f6;border-radius:10px;padding:16px 20px;">
-                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;width:110px;">Parent</td><td style="font-size:13px;color:#111827;font-weight:500;">${parentName}</td></tr>
-                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Phone</td><td style="font-size:13px;color:#111827;">${parentPhone || '—'}</td></tr>
-                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Email</td><td style="font-size:13px;color:#111827;">${parentEmail}</td></tr>
-                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Mode</td><td style="font-size:13px;color:#111827;text-transform:capitalize;">${mode}${location ? ` · ${location}` : ''}</td></tr>
+                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;width:110px;">Parent</td><td style="font-size:13px;color:#111827;font-weight:500;">${esc(parentName)}</td></tr>
+                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Phone</td><td style="font-size:13px;color:#111827;">${esc(parentPhone || '—')}</td></tr>
+                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Email</td><td style="font-size:13px;color:#111827;">${esc(parentEmail)}</td></tr>
+                <tr><td style="padding:5px 0;font-size:13px;color:#6b7280;">Mode</td><td style="font-size:13px;color:#111827;text-transform:capitalize;">${esc(mode)}${location ? ` · ${esc(location)}` : ''}</td></tr>
               </table>
             </td></tr>
             <tr><td align="center" style="padding-bottom:32px;">
@@ -1499,12 +1510,12 @@ export async function sendAdminUnavailabilityNotification(data: {
         </td></tr>
         <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
           <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Tutor unavailability submitted</h1>
-          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${data.tutorName} has submitted a temporary unavailability block.</p>
+          <p style="margin:0 0 24px;font-size:15px;color:#6b7280;">${esc(data.tutorName)} has submitted a temporary unavailability block.</p>
           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f9f8f6;border-radius:10px;padding:4px;">
-            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Tutor</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.tutorName}</td></tr>
-            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Dates</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${dateRange}</td></tr>
-            <tr><td style="padding:10px 16px;${data.notes ? 'border-bottom:1px solid #f0eeeb;' : ''}"><strong style="font-size:13px;color:#374151;">Time</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${timeInfo}</td></tr>
-            ${data.notes ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Notes</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${data.notes}</td></tr>` : ''}
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Tutor</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.tutorName)}</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #f0eeeb;"><strong style="font-size:13px;color:#374151;">Dates</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(dateRange)}</td></tr>
+            <tr><td style="padding:10px 16px;${data.notes ? 'border-bottom:1px solid #f0eeeb;' : ''}"><strong style="font-size:13px;color:#374151;">Time</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(timeInfo)}</td></tr>
+            ${data.notes ? `<tr><td style="padding:10px 16px;"><strong style="font-size:13px;color:#374151;">Notes</strong></td><td style="padding:10px 16px;font-size:13px;color:#374151;">${esc(data.notes)}</td></tr>` : ''}
           </table>
           <div style="margin-top:28px;text-align:center;">
             <a href="${siteUrl}/admin/tutors" style="display:inline-block;background-color:#FF7518;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:14px 36px;border-radius:10px;">View tutors</a>
