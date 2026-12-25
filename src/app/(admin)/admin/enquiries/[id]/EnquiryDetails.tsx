@@ -1,10 +1,10 @@
 'use client'
 
+import { UNCONVERTED_REASONS } from '@/lib/unconverted-reasons'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 const STATUSES = ['new', 'contacted', 'confirmed', 'waitlisted', 'unconverted'] as const
-const UNCONVERTED_REASONS = ['Price', 'Booked elsewhere', 'No tutor available', 'Took too long', 'Low quality lead', 'Unable to contact', 'Needs not met', 'Other']
 const SUBJECTS = ['Maths', 'English', 'Science', 'Chemistry', 'Physics', 'Biology', 'History', 'Geography', 'Economics', 'Other']
 const YEAR_LEVELS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12']
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']

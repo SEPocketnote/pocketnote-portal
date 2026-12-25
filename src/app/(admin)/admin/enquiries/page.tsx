@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { formatDistanceToNow } from 'date-fns'
 import EnquirySearch from './EnquirySearch'
 import SortableHeader from './SortableHeader'
+import { topUnconvertedReasons } from '@/lib/unconverted-reasons'
 
 const STATUS_STYLES: Record<string, string> = {
   new: 'bg-primary/10 text-primary',
@@ -24,14 +25,12 @@ export default async function EnquiriesPage({
   const { status, q, sort, dir } = await searchParams
   const supabase = await createClient()
 
-  // Counts for conversion stats — unaffected by current filter
-  const { data: allEnquiries } = await supabase.from('enquiries').select('status')
+  // Stats at the top — unaffected by current filter
+  const { data: allEnquiries } = await supabase.from('enquiries').select('status, unconverted_reason')
   const totalCount = allEnquiries?.length ?? 0
   const confirmedCount = allEnquiries?.filter(e => e.status === 'confirmed').length ?? 0
-  const unconvertedCount = allEnquiries?.filter(e => e.status === 'unconverted').length ?? 0
-  const closedCount = confirmedCount + unconvertedCount
   const overallRate = totalCount > 0 ? Math.round((confirmedCount / totalCount) * 100) : null
-  const closeRate = closedCount > 0 ? Math.round((confirmedCount / closedCount) * 100) : null
+  const lost = topUnconvertedReasons((allEnquiries ?? []).filter(e => e.status === 'unconverted').map(e => e.unconverted_reason))
 
   let query = supabase.from('enquiries').select('*')
 
@@ -87,20 +86,18 @@ export default async function EnquiriesPage({
         </Link>
       </div>
 
-      {(overallRate !== null || closeRate !== null) && (
+      {overallRate !== null && (
         <div className="flex gap-4 mb-5">
-          {overallRate !== null && (
+          <div className="bg-white rounded-xl shadow-card px-4 py-3 min-w-[120px]">
+            <p className="text-xs text-muted-foreground mb-0.5">Conversion rate</p>
+            <p className="text-2xl font-semibold">{overallRate}%</p>
+            <p className="text-xs text-muted-foreground">{confirmedCount} of {totalCount}</p>
+          </div>
+          {lost.top.length > 0 && (
             <div className="bg-white rounded-xl shadow-card px-4 py-3 min-w-[120px]">
-              <p className="text-xs text-muted-foreground mb-0.5">Conversion rate</p>
-              <p className="text-2xl font-semibold">{overallRate}%</p>
-              <p className="text-xs text-muted-foreground">{confirmedCount} of {totalCount}</p>
-            </div>
-          )}
-          {closeRate !== null && (
-            <div className="bg-white rounded-xl shadow-card px-4 py-3 min-w-[120px]">
-              <p className="text-xs text-muted-foreground mb-0.5">Win rate</p>
-              <p className="text-2xl font-semibold">{closeRate}%</p>
-              <p className="text-xs text-muted-foreground">{confirmedCount} of {closedCount} closed</p>
+              <p className="text-xs text-muted-foreground mb-0.5">Top unconverted reason</p>
+              <p className="text-2xl font-semibold">{lost.top.join(' / ')}</p>
+              <p className="text-xs text-muted-foreground">{lost.count}{lost.top.length > 1 ? ' each' : ''} of {lost.total} with a reason</p>
             </div>
           )}
         </div>
