@@ -2,6 +2,7 @@ import { requireAdmin } from '@/lib/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import Link from 'next/link'
 import { format } from 'date-fns'
+import OwingList from './OwingList'
 
 export default async function PaymentsPage() {
   await requireAdmin()
@@ -40,6 +41,10 @@ export default async function PaymentsPage() {
   return (
     <div className="max-w-4xl">
       <h1 className="text-2xl font-semibold mb-6">Payments</h1>
+
+      <OwingList />
+
+      <h2 className="text-lg font-semibold mb-3">Payment history</h2>
 
       {/* Summary */}
       <div className="grid grid-cols-3 gap-4 mb-6">

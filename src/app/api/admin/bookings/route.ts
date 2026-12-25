@@ -4,9 +4,9 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { sendParentWelcome, sendBookingConfirmation, sendTutorBookingNotification, upsertBrevoContact } from '@/lib/brevo'
 import { stripe } from '@/lib/stripe'
 import { z } from 'zod'
-import { addWeeks, isBefore, isEqual, parseISO, format } from 'date-fns'
 import { stateToTimezone, toUtcFromZoned, formatSessionFull } from '@/lib/timezone'
 import { resolveRateCents } from '@/lib/rates'
+import { sessionLocalDates, MAX_SESSIONS } from '@/lib/session-dates'
 
 const Schema = z.object({
   // Parent — either existing ID or new details
@@ -30,6 +30,9 @@ const Schema = z.object({
   recurrenceEndDate: z.string().optional(),
   durationMinutes: z.number().int().min(15).max(360).optional(),
   suppressEmail: z.boolean().optional(),
+  // Left out when the parent pays per session
+  paymentPlan: z.enum(['upfront', 'instalments']).optional(),
+  instalmentsTotal: z.number().int().min(2).max(12).optional(),
 })
 
 export async function POST(request: Request) {
@@ -51,6 +54,24 @@ export async function POST(request: Request) {
   }
   if (!d.studentId && !d.studentName) {
     return NextResponse.json({ error: 'Student ID or name required' }, { status: 400 })
+  }
+
+  if (d.paymentPlan === 'instalments' && !d.instalmentsTotal) {
+    return NextResponse.json({ error: 'Number of instalments required' }, { status: 400 })
+  }
+
+  // Work out the session dates before creating anything, so a bad end date can't
+  // leave a half-made enrolment behind. Ongoing gets a year of sessions.
+  const isOngoing = d.scheduleType !== 'single' && !d.sessionsCount && !d.recurrenceEndDate
+  const intervalWeeks = d.scheduleType === 'fortnightly' ? 2 : 1
+  const localDates = sessionLocalDates({
+    startDate: d.startDate,
+    intervalWeeks,
+    count: d.scheduleType === 'single' ? 1 : isOngoing ? 52 / intervalWeeks : d.sessionsCount,
+    endDate: d.scheduleType !== 'single' && !d.sessionsCount ? d.recurrenceEndDate : undefined,
+  })
+  if (!localDates.length || localDates.length > MAX_SESSIONS) {
+    return NextResponse.json({ error: 'Check the end date: it gives no sessions, or too many' }, { status: 400 })
   }
 
   const admin = createAdminClient()
@@ -183,37 +204,10 @@ export async function POST(request: Request) {
   // 7. Generate session dates
   // Work in local date space so each session is individually converted to UTC,
   // preserving the tutor's wall-clock time across DST boundaries.
-  const intervalWeeks = d.scheduleType === 'fortnightly' ? 2 : 1
   const tutorTimezone = stateToTimezone(tutor.state)
-  const firstLocalDate = parseISO(d.startDate)
-
-  const toSessionUtc = (localDate: Date) =>
-    toUtcFromZoned(`${format(localDate, 'yyyy-MM-dd')}T${d.sessionTime}`, tutorTimezone)
-
-  const sessionDates: Date[] = []
-  if (d.scheduleType === 'single') {
-    sessionDates.push(toSessionUtc(firstLocalDate))
-  } else if (d.sessionsCount) {
-    for (let i = 0; i < d.sessionsCount; i++) {
-      sessionDates.push(toSessionUtc(addWeeks(firstLocalDate, i * intervalWeeks)))
-    }
-  } else if (d.recurrenceEndDate) {
-    const end = parseISO(d.recurrenceEndDate)
-    let cur = firstLocalDate
-    while (isBefore(cur, end) || isEqual(cur, end)) {
-      sessionDates.push(toSessionUtc(cur))
-      cur = addWeeks(cur, intervalWeeks)
-    }
-  } else {
-    // Ongoing — generate 52 weeks (1 year) of sessions upfront
-    const weeksToGenerate = intervalWeeks === 2 ? 26 : 52
-    for (let i = 0; i < weeksToGenerate; i++) {
-      sessionDates.push(toSessionUtc(addWeeks(firstLocalDate, i * intervalWeeks)))
-    }
-  }
+  const sessionDates = localDates.map(date => toUtcFromZoned(`${date}T${d.sessionTime}`, tutorTimezone))
 
   const durationMinutes = d.durationMinutes ?? 60
-  const isOngoing = d.scheduleType !== 'single' && !d.sessionsCount && !d.recurrenceEndDate
 
   // 8. Create booking
   const { data: booking } = await admin.from('bookings').insert({
@@ -229,6 +223,8 @@ export async function POST(request: Request) {
     recurrence_end_date: d.recurrenceEndDate ?? null,
     rate_cents_snapshot: rate_cents_snapshot ?? null,
     duration_minutes: durationMinutes,
+    payment_plan: d.paymentPlan ?? null,
+    instalments_total: d.paymentPlan === 'instalments' ? d.instalmentsTotal : null,
   }).select('id').single()
 
   if (!booking) return NextResponse.json({ error: 'Failed to create enrolment' }, { status: 500 })
@@ -240,6 +236,7 @@ export async function POST(request: Request) {
       scheduled_at: dt.toISOString(),
       status: 'scheduled',
       duration_minutes: durationMinutes,
+      payment_status: d.paymentPlan === 'upfront' ? 'pending' : null,
     }))
   )
 
