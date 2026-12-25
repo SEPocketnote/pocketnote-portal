@@ -11,6 +11,10 @@ import BookingStatus from './BookingStatus'
 import EnrolmentActions from './EnrolmentActions'
 import CancelAllSessions from './CancelAllSessions'
 import RescheduleSessions from './RescheduleSessions'
+import PaymentPanel from './PaymentPanel'
+import ChangeSessionCount from './ChangeSessionCount'
+import { paymentState, type PaymentPlan } from '@/lib/session-payment'
+import { sessionLocalDates } from '@/lib/session-dates'
 
 function scheduleLabel(booking: any) {
   const type = booking.schedule_type
@@ -32,7 +36,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       .from('bookings')
       .select(`
         id, status, mode, location, start_date, schedule_type, sessions_count, recurrence_end_date,
-        stripe_subscription_id, rate_cents_snapshot,
+        stripe_subscription_id, payment_plan, instalments_total, instalments_paid,
         parents ( id, name, email, phone ),
         students ( name, year_level, subjects ),
         tutors ( id, legal_name, preferred_name, email, state )
@@ -41,7 +45,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       .single(),
     supabase
       .from('sessions')
-      .select('id, scheduled_at, status, duration_minutes, progress_reports(covered, went_well, needs_work, next_session_plan, notes)')
+      .select('id, scheduled_at, status, duration_minutes, payment_status, progress_reports(covered, went_well, needs_work, next_session_plan, notes)')
       .eq('booking_id', id)
       .order('scheduled_at', { ascending: true }),
     admin.from('tutors').select('id, legal_name, preferred_name').eq('active', true).order('legal_name'),
@@ -76,6 +80,20 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
     ? toZonedDatetimeInput(futureSessions[0].scheduled_at, tutorTimezone).slice(11, 16)
     : ''
   const firstFutureDuration = futureSessions.length > 0 ? (futureSessions[0].duration_minutes ?? 60) : 60
+
+  const plan = booking.payment_plan as PaymentPlan
+  const unpaidCount = (sessions ?? []).filter(s => paymentState(s, plan) === 'unpaid').length
+
+  // Suggest the next free slot after the last session, at the same day and time
+  const lastSession = (sessions ?? []).filter(s => s.status !== 'cancelled').at(-1)
+  const [lastDate, nextTime] = lastSession
+    ? toZonedDatetimeInput(lastSession.scheduled_at, tutorTimezone).split('T')
+    : ['', '']
+  const today = toZonedDatetimeInput(now, tutorTimezone).slice(0, 10)
+  const nextDate = lastDate
+    ? sessionLocalDates({ startDate: lastDate, intervalWeeks: booking.schedule_type === 'fortnightly' ? 2 : 1 })
+        .find(d => d > lastDate && d > today) ?? ''
+    : ''
 
   return (
     <div className="max-w-3xl">
@@ -132,10 +150,18 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
         </section>
       </div>
 
+      <PaymentPanel
+        bookingId={id}
+        plan={plan}
+        instalmentsTotal={booking.instalments_total}
+        instalmentsPaid={booking.instalments_paid ?? 0}
+        unpaidCount={unpaidCount}
+      />
+
       {/* Billing */}
       <section className="bg-white rounded-2xl shadow-card p-4 mt-4">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Billing</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Payment history</h2>
           <div className="flex items-center gap-2">
             {subId && (
               <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
@@ -238,6 +264,15 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
             scheduledCount={(sessions ?? []).filter(s => s.status === 'scheduled').length}
           />
         </div>
+        {booking.status !== 'cancelled' && (
+          <ChangeSessionCount
+            bookingId={id}
+            futureCount={futureSessions.length}
+            nextDate={nextDate}
+            nextTime={nextTime}
+            frequency={booking.schedule_type === 'fortnightly' ? 'fortnightly' : 'weekly'}
+          />
+        )}
         {futureSessions.length > 0 && (
           <RescheduleSessions
             bookingId={id}
@@ -261,7 +296,8 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
                 status={session.status}
                 durationMinutes={session.duration_minutes ?? 60}
                 timezone={tutorTimezone}
-                rateCentsSnapshot={(booking as any).rate_cents_snapshot ?? null}
+                paymentStatus={session.payment_status}
+                plan={plan}
                 report={(session as any).progress_reports ?? null}
               />
             ))}

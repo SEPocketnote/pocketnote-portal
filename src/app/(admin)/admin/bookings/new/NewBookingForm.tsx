@@ -1,5 +1,7 @@
 'use client'
 
+import { PLAN_LABELS } from '@/lib/session-payment'
+import { sessionLocalDates } from '@/lib/session-dates'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import TutorPicker from './TutorPicker'
@@ -86,9 +88,11 @@ export default function NewBookingForm({
     sessionTime: '',
   })
   const [scheduleType, setScheduleType] = useState<ScheduleType>('single')
-  const [endCondition, setEndCondition] = useState<EndCondition>('ongoing')
+  const [endCondition, setEndCondition] = useState<EndCondition>('count')
   const [sessionsCount, setSessionsCount] = useState('10')
   const [endDate, setEndDate] = useState('')
+  const [paymentPlan, setPaymentPlan] = useState<keyof typeof PLAN_LABELS>('upfront')
+  const [instalmentsTotal, setInstalmentsTotal] = useState('2')
   const [durationMinutes, setDurationMinutes] = useState(60)
 
   function handleSelectExistingParent(parent: ParentResult) {
@@ -127,6 +131,12 @@ export default function NewBookingForm({
     setParentFieldErrors(fe => ({ ...fe, [field]: err }))
   }
 
+  // Ongoing and single sessions are always paid per session
+  const isFixedTerm = scheduleType !== 'single' && endCondition !== 'ongoing'
+  const endDateSessions = isFixedTerm && endCondition === 'endDate' && form.startDate && endDate
+    ? sessionLocalDates({ startDate: form.startDate, endDate, intervalWeeks: scheduleType === 'fortnightly' ? 2 : 1 })
+    : []
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
 
@@ -150,6 +160,12 @@ export default function NewBookingForm({
       if (endCondition === 'endDate' && !endDate) {
         setError('Enter an end date'); return
       }
+      if (endCondition === 'endDate' && !endDateSessions.length) {
+        setError('The end date is before the first session'); return
+      }
+      if (isFixedTerm && paymentPlan === 'instalments' && !(parseInt(instalmentsTotal) >= 2 && parseInt(instalmentsTotal) <= 12)) {
+        setError('Enter between 2 and 12 instalments'); return
+      }
     }
 
     setLoading(true)
@@ -167,6 +183,8 @@ export default function NewBookingForm({
       scheduleType,
       ...(scheduleType !== 'single' && endCondition === 'count' ? { sessionsCount: parseInt(sessionsCount) } : {}),
       ...(scheduleType !== 'single' && endCondition === 'endDate' ? { recurrenceEndDate: endDate } : {}),
+      ...(isFixedTerm && paymentPlan !== 'session' ? { paymentPlan } : {}),
+      ...(isFixedTerm && paymentPlan === 'instalments' ? { instalmentsTotal: parseInt(instalmentsTotal) } : {}),
       ...(parentMode === 'existing' && suppressEmail ? { suppressEmail: true } : {}),
     }
 
@@ -194,7 +212,7 @@ export default function NewBookingForm({
     const dur = `${durationMinutes} min`
     if (endCondition === 'ongoing') return `${freq} · ongoing · ${dur}`
     if (endCondition === 'count' && sessionsCount) return `${sessionsCount} sessions · ${freq} · ${dur}`
-    if (endCondition === 'endDate' && endDate) return `${freq} until ${endDate} · ${dur}`
+    if (endCondition === 'endDate' && endDate) return `${endDateSessions.length} sessions · ${freq} until ${endDate} · ${dur}`
     return `${freq} recurring · ${dur}`
   }
 
@@ -474,7 +492,31 @@ export default function NewBookingForm({
                     onChange={e => setEndDate(e.target.value)}
                   />
                   <p className="text-xs text-muted-foreground">Last session on or before this date (inclusive).</p>
+                  {form.startDate && endDate && (
+                    <p className="text-sm font-medium">{endDateSessions.length} session{endDateSessions.length !== 1 ? 's' : ''}</p>
+                  )}
                 </div>
+              )}
+            </div>
+          )}
+
+          {isFixedTerm && (
+            <div className="space-y-3">
+              <p className="text-sm font-medium">Payment</p>
+              <div className="flex flex-wrap gap-4">
+                {(['upfront', 'instalments', 'session'] as const).map(p => (
+                  <label key={p} className="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" className="accent-primary" checked={paymentPlan === p} onChange={() => setPaymentPlan(p)} />
+                    <span className="text-sm">{PLAN_LABELS[p]}</span>
+                  </label>
+                ))}
+              </div>
+              {paymentPlan === 'instalments' && (
+                <label className="flex items-center gap-2 text-sm">
+                  <input type="number" min={2} max={12} className="input w-24" value={instalmentsTotal}
+                    onChange={e => setInstalmentsTotal(e.target.value)} />
+                  instalments
+                </label>
               )}
             </div>
           )}
