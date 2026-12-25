@@ -6,6 +6,9 @@ import MiniCalendar from '@/components/tutor/MiniCalendar'
 import { stateToTimezone, formatSessionDate, formatSessionDateShortTime, formatTime, isTodayInTz } from '@/lib/timezone'
 import SessionChangeForm from './SessionChangeForm'
 
+// Ongoing enrolments have a year of sessions booked in, so only show the next few
+const MAX_UPCOMING = 10
+
 export default async function ParentDashboard() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -61,7 +64,8 @@ export default async function ParentDashboard() {
     (b.sessions as any[])
       .filter((s) => s.status === 'scheduled' && isFuture(new Date(s.scheduled_at)))
       .map((s) => ({ ...s, booking: b }))
-  ).sort((a, b) => new Date(a.scheduled_at).getTime() - new Date(b.scheduled_at).getTime()) ?? []
+  ).sort((a, b) => new Date(a.scheduled_at).getTime() - new Date(b.scheduled_at).getTime())
+  .slice(0, MAX_UPCOMING) ?? []
 
   const pastSessions = bookings?.flatMap((b) =>
     (b.sessions as any[])
@@ -102,7 +106,7 @@ export default async function ParentDashboard() {
         <h1 className="text-2xl font-bold mb-1 relative">Hello, {firstName}</h1>
         <p className="text-white/80 text-sm relative">
           {upcomingSessions.length > 0
-            ? `${upcomingSessions.length} upcoming session${upcomingSessions.length !== 1 ? 's' : ''} scheduled`
+            ? upcomingSessions.length === 1 ? 'Here is your next session' : `Here are your next ${upcomingSessions.length} sessions`
             : 'No upcoming sessions scheduled yet'}
         </p>
         {nextSession && (
@@ -227,7 +231,7 @@ export default async function ParentDashboard() {
               <div>
                 <h2 className="font-semibold text-sm leading-tight">Upcoming sessions</h2>
                 <p className="text-[11px] text-muted-foreground">
-                  {upcomingSessions.length > 0 ? `${upcomingSessions.length} scheduled` : 'None scheduled'}
+                  {upcomingSessions.length > 0 ? `Next ${upcomingSessions.length}` : 'None scheduled'}
                 </p>
               </div>
             </div>
